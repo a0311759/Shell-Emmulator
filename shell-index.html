@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shell Playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">&gt;_ Shell Playground</div>
+  <nav id="shelltabs"></nav>
+  <div class="modes"><button id="bTerm" class="on">Terminal</button><button id="bCode">Code</button></div>
+  <div class="right"><a href="documentation.html" class="lnk">Docs</a><button id="bReset" class="lnk" title="Delete all files and history in this tab">Reset</button></div>
+</header>
+<div id="hint"></div>
+<main>
+  <section id="termpane">
+    <div id="mactitle"><i class="d r"></i><i class="d y"></i><i class="d g"></i><span>user — ~ — -zsh — 80×24</span></div>
+    <div id="termrow">
+      <div id="termscroll">
+        <div id="termview"></div>
+        <div id="inputline"><span id="prompt"></span><input id="cmd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input"></div>
+      </div>
+      <aside id="gitside"><div class="gh">Repository (live)</div><pre id="gitbody"></pre></aside>
+    </div>
+    <div id="kbar"><button data-k="tab">Tab</button><button data-k="up">&uarr;</button><button data-k="down">&darr;</button><button data-k="c">Ctrl+C</button><button data-k="l">Clear</button></div>
+  </section>
+  <section id="codepane">
+    <aside id="side">
+      <div class="sbar"><button id="bNew" class="btn sm">+ File</button><button id="bDir" class="btn sm">+ Folder</button><button id="bCloseSide" class="btn sm closeside">&times;</button></div>
+      <div id="tree"></div>
+    </aside>
+    <div id="edmain">
+      <div class="ebar">
+        <button id="bFiles" class="btn sm files">Files</button>
+        <button id="bBack" class="btn sm">&larr; Terminal</button>
+        <span id="epath"></span><span id="lang"></span>
+        <span class="sp"></span>
+        <button id="bSave" class="btn sm pri">Save</button>
+        <button id="bRun" class="btn sm run">&#9654; Run</button>
+        <button id="bRen" class="btn sm">Rename</button>
+        <button id="bDel" class="btn sm">Delete</button>
+      </div>
+      <div id="edtabs"></div>
+      <div id="edwrap">
+        <div id="gutterbox"><pre id="gutter"></pre></div>
+        <div id="hlbox"><pre id="hl"></pre></div>
+        <textarea id="editor" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"></textarea>
+        <div id="flash"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

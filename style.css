@@ -1,0 +1,87 @@
+:root{--bg:#0c0f14;--pane:#11161d;--line:#232b36;--fg:#d5dbe3;--mut:#7d8a9a;--acc:#4ec9b0;--acc2:#569cd6;--bad:#f14c4c}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--pane);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;color:var(--acc);font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+#shelltabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab,.modes button,.btn,.lnk{background:#1a212b;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;text-decoration:none}
+.tab small{display:block;font-size:10px;color:var(--mut);line-height:1}
+.tab{padding:3px 10px;text-align:center}
+.tab.on,.modes button.on{background:var(--acc2);border-color:var(--acc2);color:#fff}.tab.on small{color:#dbe9f7}
+.modes{display:flex;gap:0}.modes button{border-radius:0}.modes button:first-child{border-radius:6px 0 0 6px}.modes button:last-child{border-radius:0 6px 6px 0}
+.right{margin-left:auto;display:flex;gap:6px}
+.btn:hover,.tab:hover,.lnk:hover{filter:brightness(1.25)}
+.btn.pri{background:var(--acc2);border-color:var(--acc2);color:#fff}.btn.run{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.btn.sm{padding:3px 8px;font-size:13px}.btn:disabled{opacity:.4;cursor:default}
+#hint{padding:3px 12px;font-size:12px;color:var(--mut);background:#0e1218;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Consolas,monospace}
+main{flex:1;min-height:0;display:flex}
+#termpane,#codepane{flex:1;min-width:0;min-height:0;flex-direction:column}
+#termpane{display:flex}#codepane{display:none;flex-direction:row}
+#termscroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 10px;background:#0a0d11;font:14px/1.35 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;cursor:text;position:relative}
+.out{white-space:pre-wrap;overflow-wrap:anywhere}
+#inputline{display:flex;align-items:baseline}
+#prompt{white-space:pre;flex:none}
+#cmd{flex:1;min-width:30px;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:var(--acc);padding:0}
+#kbar{display:none;gap:6px;padding:5px 8px;background:var(--pane);border-top:1px solid var(--line)}
+#kbar button{flex:1;background:#1a212b;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 0;font:inherit}
+.b{font-weight:700}.u{text-decoration:underline}.inv{filter:invert(1)}
+.f30{color:#555}.f31{color:#cd3131}.f32{color:#0dbc79}.f33{color:#e5e510}.f34{color:#4a9eed}.f35{color:#bc3fbc}.f36{color:#11a8cd}.f37{color:#e5e5e5}
+.f90{color:#808080}.f91{color:#f14c4c}.f92{color:#23d18b}.f93{color:#f5f543}.f94{color:#6cb6ff}.f95{color:#d670d6}.f96{color:#29b8db}.f97{color:#fff}
+.g40{background:#000}.g41{background:#cd3131}.g42{background:#0dbc79}.g43{background:#e5e510;color:#000}.g44{background:#2472c8}.g45{background:#bc3fbc}.g46{background:#11a8cd}.g47{background:#e5e5e5;color:#000}
+/* code mode */
+#side{width:230px;flex:none;border-right:1px solid var(--line);background:var(--pane);display:flex;flex-direction:column;min-height:0}
+.sbar{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--line)}
+#tree{flex:1;overflow:auto;padding:4px 0;font:13px/1.55 ui-monospace,Consolas,monospace}
+.node{cursor:pointer;white-space:nowrap;padding-right:8px}.node:hover{background:#1a212b}.node.sel{background:#1f3a5f}.node.file{color:#c5d0dc}
+#edmain{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.ebar{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--pane);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ebar .sp{flex:1}.ebar .files{display:none}.closeside{display:none;margin-left:auto}
+#epath{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+#lang{font-size:11px;background:#1a212b;border:1px solid var(--line);border-radius:10px;padding:0 8px;color:var(--acc)}
+#edtabs{display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px 0;background:var(--pane)}
+.etab{display:flex;gap:6px;align-items:center;padding:3px 8px;background:#1a212b;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;cursor:pointer;font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.etab.on{background:#0a0d11;color:#fff}.etab b{color:var(--mut);padding:0 2px}.etab b:hover{color:var(--bad)}
+#edwrap{flex:1;min-height:0;position:relative;background:#0a0d11;font:13.5px/1.5 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+#gutterbox{position:absolute;left:0;top:0;bottom:0;width:46px;overflow:hidden;background:#0d1117;border-right:1px solid var(--line)}
+#gutter{margin:0;padding:8px 8px 8px 0;text-align:right;color:#4b5563;font:inherit;white-space:pre}
+#hlbox{position:absolute;left:46px;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none}
+#hl{margin:0;padding:8px 10px;font:inherit;white-space:pre;color:#d4d4d4;tab-size:2;min-width:100%}
+#editor{position:absolute;left:46px;right:0;top:0;bottom:0;width:calc(100% - 46px);height:100%;padding:8px 10px;margin:0;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:#fff;font:inherit;white-space:pre;overflow:auto;tab-size:2}
+#editor::selection{background:#264f78;color:transparent}
+#flash{position:absolute;right:12px;bottom:10px;background:#2e7d32;color:#fff;padding:4px 10px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:13px}#flash.on{opacity:1}
+.h-c{color:#6a9955;font-style:italic}.h-s{color:#ce9178}.h-v{color:#9cdcfe}.h-k{color:#c586c0}.h-n{color:#b5cea8}.h-o{color:#d7ba7d}.h-f{color:#dcdcaa}.h-t{color:#4ec9b0}.h-p{color:#569cd6}.h-l{color:#ffd700;font-weight:700}.h-sh{color:#7d8a9a;font-style:italic}.h-pk{color:#9cdcfe}
+/* dialogs */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
+.dlg{background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:16px;width:min(380px,100%)}
+.dlg h3{margin:0 0 8px}.dlg p{margin:0 0 10px;color:var(--mut);word-break:break-word}
+.dlg input{width:100%;padding:7px 9px;background:#0a0d11;color:#fff;border:1px solid var(--line);border-radius:6px;font:inherit;font-family:ui-monospace,Consolas,monospace;margin-bottom:12px}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:760px){
+  header{gap:6px;padding:5px 6px}.brand{font-size:13px}
+  .right{margin-left:0}
+  #kbar{display:flex}
+  #side{position:absolute;z-index:20;left:0;top:0;bottom:0;transform:translateX(-102%);transition:transform .15s;width:70vw;max-width:260px;box-shadow:4px 0 12px #000a}
+  #side.open{transform:none}
+  #codepane{position:relative}
+  .ebar .files{display:inline-block}.closeside{display:inline-block}
+  #epath{max-width:30vw}
+  #termscroll{font-size:13px}
+}
+
+#termrow{flex:1;min-height:0;display:flex;min-width:0}
+#termrow #termscroll{flex:1;min-width:0}
+#mactitle{display:none;align-items:center;gap:7px;padding:7px 12px;background:linear-gradient(#3b3b3d,#2c2c2e);border-bottom:1px solid #111;color:#c9c9cc;font:12px -apple-system,system-ui,sans-serif;position:relative}
+#mactitle span{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+#mactitle .d{width:12px;height:12px;border-radius:50%;display:inline-block}
+#mactitle .r{background:#ff5f57}#mactitle .y{background:#febc2e}#mactitle .g{background:#28c840}
+#termpane.mac #termscroll{background:#1e1e1e;color:#e8e8e8}
+#gitside{display:none;width:320px;flex:none;flex-direction:column;background:#0e1218;border-left:1px solid var(--line);min-height:0}
+body.gitmode #gitside{display:flex}
+#gitside .gh{padding:5px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line)}
+#gitbody{flex:1;margin:0;padding:8px 10px;overflow:auto;font:12px/1.35 ui-monospace,Consolas,monospace;color:#cfd8e3;white-space:pre}
+@media (max-width:760px){
+  #termrow{flex-direction:column}
+  #gitside{width:auto;height:34%;border-left:0;border-top:1px solid var(--line)}
+  #gitbody{font-size:11px}
+}

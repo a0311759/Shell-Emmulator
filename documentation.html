@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell Playground - Documentation</title>
+<style>
+:root{--bg:#0c0f14;--pane:#11161d;--line:#232b36;--fg:#d5dbe3;--mut:#8b98a8;--acc:#4ec9b0;--acc2:#569cd6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+nav.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--pane);border-bottom:1px solid var(--line)}
+nav.top b{color:var(--acc);font-family:ui-monospace,Consolas,monospace}
+nav.top a.go{margin-left:auto;background:var(--acc2);color:#fff;text-decoration:none;padding:5px 12px;border-radius:6px}
+.wrap{display:flex;max-width:1180px;margin:0 auto}
+aside{width:220px;flex:none;position:sticky;top:46px;align-self:flex-start;max-height:calc(100vh - 46px);overflow:auto;padding:14px 8px 14px 14px}
+aside a{display:block;color:var(--mut);text-decoration:none;padding:4px 8px;border-radius:5px;font-size:14px}aside a:hover,aside a.on{background:#1a212b;color:#fff}
+main{flex:1;min-width:0;padding:10px 22px 80px}
+h1{font-size:28px;margin:22px 0 4px}h2{margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:#fff}h3{margin:22px 0 6px;color:var(--acc)}h4{margin:0 0 6px;font-size:16px}
+code{background:#1a212b;border:1px solid var(--line);border-radius:4px;padding:0 5px;font:13px ui-monospace,Consolas,monospace;color:#e6edf3}
+pre.code{background:#0a0d11;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:8px 0;white-space:pre}
+pre.file{border-left:3px solid var(--acc2)}.fname{font:12px ui-monospace,monospace;color:var(--acc2);margin-top:8px}
+.lesson{background:var(--pane);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
+.lesson p{margin:4px 0 6px}
+.badge{font-size:11px;padding:1px 8px;border-radius:10px;vertical-align:middle;margin-left:6px;color:#fff}
+.b-bash{background:#2e7d32}.b-sh{background:#6d6d00}.b-ksh{background:#a0522d}.b-csh{background:#b0306a}.b-git{background:#d2552b}.b-zsh{background:#7b4fb3}.b-cmd{background:#555}.b-ps{background:#1f5fa8}
+button.try{background:#2e7d32;color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit}button.try:hover{filter:brightness(1.2)}
+table{border-collapse:collapse;margin:10px 0;display:block;overflow-x:auto;width:max-content;min-width:100%;max-width:100%;-webkit-overflow-scrolling:touch}th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}th{background:#1a212b}
+.tablewrap{overflow:auto}.cheat td:first-child{white-space:nowrap;color:#fff}
+.tip{background:#13261f;border:1px solid #1f5a45;border-radius:8px;padding:8px 12px;margin:12px 0}
+details{background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer}
+ul{padding-left:22px}li{margin:3px 0}
+img,pre,.lesson{max-width:100%}.lesson h4{overflow-wrap:anywhere}p,li{overflow-wrap:break-word}
+nav.top a.go{white-space:nowrap}td code,th code{white-space:nowrap}
+@media (max-width:820px){.wrap{display:block}aside{display:flex;gap:6px;position:static;width:auto;max-height:none;overflow-x:auto;overflow-y:hidden;padding:8px 14px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}aside a{flex:none;white-space:nowrap;border:1px solid var(--line);padding:3px 10px}main{padding:6px 12px 60px}body{font-size:14.5px}table{font-size:12.5px}th,td{padding:4px 7px}td code,th code{font-size:11.5px;padding:0 3px}.cheat td:first-child,table td:first-child{position:sticky;left:0;background:#0e1319;z-index:1}th:first-child{position:sticky;left:0;z-index:1}pre.code{font-size:12px;padding:8px 10px}.lesson{padding:10px 11px;border-radius:8px}button.try{width:100%;padding:9px}aside{position:static;flex-wrap:wrap;overflow:visible;gap:5px;padding:8px 12px}aside a{white-space:normal;font-size:12.5px;padding:3px 8px}h1{font-size:23px}h2{font-size:20px}nav.top span{display:none}nav.top{padding:8px 12px}}
+</style></head><body>
+<nav class="top"><b>&gt;_ Shell Playground</b><span style="color:var(--mut)">Documentation</span><a class="go" href="index.html">Open playground</a></nav>
+<div class="wrap"><aside><a href="#start">1. Start here</a><a href="#concepts">2. Concepts shared by every shell</a><a href="#bash">3. Bash (Linux)</a><a href="#sh">4. sh (Bourne shell)</a><a href="#ksh">5. ksh (Korn shell)</a><a href="#csh">6. csh (C shell)</a><a href="#compare">7. Shell family comparison</a><a href="#mac">8. macOS Terminal</a><a href="#zsh">9. Zsh language (macOS)</a><a href="#cmd">10. CMD (Windows Command Prompt)</a><a href="#ps">11. PowerShell</a><a href="#git">12. Git in every shell</a><a href="#gittool">13. Git tool</a><a href="#cheat">14. Cross-shell cheat sheet</a><a href="#exercises">15. Practice exercises</a><a href="#limits">16. What is real, what is simulated</a></aside><main>
+<h1>Shell Playground documentation</h1>
+<p style="color:var(--mut)">Learn Bash, sh, ksh, csh, the macOS Terminal (zsh), CMD, PowerShell and Git by doing. Press <b>&#9654; Try it</b> on any lesson to open the playground with the files created and the commands typed for you.</p>
+<section id="start"><h2>1. Start here</h2>
+<p>The Shell Playground is a <b>learning sandbox</b>: seven command-line shells (Bash, sh, ksh, csh, macOS Terminal/zsh, CMD, PowerShell) and a dedicated Git tool running entirely in your browser. Nothing you type touches your real computer, and nothing is sent anywhere. It is meant for trying things, making mistakes and seeing the real-looking error messages.</p>
+<h3>The eight tabs and three virtual machines</h3>
+<table><tr><th>Tab</th><th>Shell</th><th>Machine (own files)</th><th>Typical use</th></tr>
+<tr><td>Bash</td><td>Bash 5 (Linux)</td><td>Linux: <code>/home/user</code></td><td>Servers, cloud, containers, developers</td></tr>
+<tr><td>sh</td><td>Bourne / POSIX shell (like dash)</td><td>Linux (shared with Bash)</td><td>Portable scripts, <code>#!/bin/sh</code></td></tr>
+<tr><td>ksh</td><td>Korn shell (ksh93)</td><td>Linux (shared)</td><td>Unix classics; ancestor of the POSIX shell</td></tr>
+<tr><td>csh</td><td>C shell</td><td>Linux (shared)</td><td>BSD heritage, C-like syntax; taught in OS courses</td></tr>
+<tr><td>Terminal</td><td>macOS Terminal running Zsh 5.9</td><td>Mac: <code>/Users/user</code></td><td>Default shell on macOS since Catalina</td></tr>
+<tr><td>CMD</td><td>Windows Command Prompt</td><td>Windows: <code>C:\Users\user</code></td><td>Old-school Windows, <code>.bat</code> files</td></tr>
+<tr><td>PowerShell</td><td>Windows PowerShell</td><td>Windows (shared with CMD)</td><td>Modern Windows automation, object pipelines</td></tr>
+<tr><td>Git</td><td>Git tool (commands with or without <code>git</code>)</td><td>Linux (shared)</td><td>Version control with a live branch/status/graph panel</td></tr></table>
+<p>CMD and PowerShell share the <b>same Windows disk</b>: a file you create in one is visible in the other. Linux and Mac each have their own disk. Bash, sh, ksh, csh and the Git tab share one Linux disk. <b>Git also works in every shell tab.</b></p>
+<h3>Terminal mode</h3>
+<ul><li><b>Enter</b> runs a command. <b>&uarr; / &darr;</b> walk through history. <b>Tab</b> completes command names and paths (press twice to list choices).</li>
+<li><b>Ctrl+C</b> stops a running command (try <code>while true; do :; done</code> in Bash). <b>Ctrl+L</b> clears the screen. <b>Ctrl+U</b> deletes the line before the cursor. <b>Ctrl+D</b> sends end-of-input (or exits when the line is empty).</li>
+<li>Unfinished commands (an open quote, <code>if</code> without <code>fi</code>, an open <code>{</code>) show a continuation prompt (<code>&gt;</code>, <code>More?</code> or <code>&gt;&gt;</code>).</li>
+<li>On phones a small key bar gives you Tab, arrows, Ctrl+C and Clear.</li></ul>
+<h3>Code mode</h3>
+<p>Switch to <b>Code</b> (top bar) for a file explorer and an editor with <b>syntax highlighting</b> for shell scripts (<code>.sh</code>, <code>.bat</code>, <code>.ps1</code>), JSON, Markdown, JS, Python and config files. Typing <code>nano file</code>, <code>vim file</code>, <code>code file</code>, <code>open file</code> (Mac) or <code>notepad file</code> (Windows) in a terminal jumps straight to the editor with that file open.</p>
+<ul><li><b>Save</b> (or Ctrl+S) writes the file to the virtual disk. <b>Run</b> saves and executes it in the matching shell (<code>.sh</code> in Bash/sh/ksh/Terminal, <code>.csh</code> in csh, <code>.bat</code> in CMD, <code>.ps1</code> in PowerShell) and switches back to the terminal so you can see the output.</li>
+<li><b>+ File</b>, <b>+ Folder</b>, <b>Rename</b> and <b>Delete</b> use pop-up dialogs. They act on the item selected in the tree.</li>
+<li>Unlike real <code>nano</code>/<code>vim</code>, the terminal does not wait for you: it says "Opening..." and you return with <b>&larr; Terminal</b> when you are done.</li></ul>
+<h3>Where does my work go?</h3>
+<p>Files, folders, shell variables, history and the screen are stored in this browser tab's <b>sessionStorage</b>. Reloading the page keeps everything; <b>closing the tab erases it</b>. <b>Reset</b> (top right) deletes everything and restores the starter files. The "Try it" buttons in this document copy their sample files into the playground first, then type the commands for you, so you can watch exactly what happens and then continue typing yourself.</p>
+<div class="tip"><b>Tip:</b> every lesson in this document is safe to repeat. If you want a clean slate, press Reset.</div>
+</section><section id="concepts"><h2>2. Concepts shared by every shell</h2>
+<h3>What is a shell?</h3>
+<p>A shell is a program that reads a line you type, figures out which program or built-in command it names, runs it, and prints the result. The <b>terminal</b> is just the window; the <b>shell</b> is the interpreter inside it.</p>
+<h3>Paths</h3>
+<table><tr><th></th><th>Linux / macOS</th><th>Windows</th></tr>
+<tr><td>Separator</td><td><code>/</code></td><td><code>\</code> (CMD and PowerShell also accept <code>/</code> in many places)</td></tr>
+<tr><td>Root</td><td><code>/</code></td><td><code>C:\</code> (drive letter)</td></tr>
+<tr><td>Home</td><td><code>~</code> = <code>/home/user</code> or <code>/Users/user</code></td><td><code>%USERPROFILE%</code> = <code>C:\Users\user</code></td></tr>
+<tr><td>Current / parent folder</td><td><code>.</code> and <code>..</code></td><td><code>.</code> and <code>..</code></td></tr>
+<tr><td>Case</td><td><b>Case-sensitive</b> (<code>A.txt</code> &ne; <code>a.txt</code>)</td><td>Case-insensitive</td></tr>
+<tr><td>Hidden files</td><td>Names that start with <code>.</code></td><td>An attribute (not modelled here)</td></tr></table>
+<h3>Streams and redirection</h3>
+<p>Every program has <b>standard input</b> (0), <b>standard output</b> (1) and <b>standard error</b> (2). <code>&gt;</code> sends output to a file (replacing it), <code>&gt;&gt;</code> appends, <code>&lt;</code> reads input from a file, <code>2&gt;</code> redirects errors, and <code>|</code> (pipe) connects one command's output to the next command's input. The same symbols work in all four shells; what flows through the pipe differs: <b>text</b> in Bash, Zsh and CMD, <b>objects</b> in PowerShell.</p>
+<h3>Exit codes</h3>
+<p>Every command finishes with a number: <b>0 means success</b>, anything else means failure. Bash/Zsh: <code>$?</code>. CMD: <code>%ERRORLEVEL%</code>. PowerShell: <code>$?</code> (True/False) and <code>$LASTEXITCODE</code> (for external programs such as <code>git</code>).</p>
+<h3>Quoting</h3>
+<p>Spaces separate words, so a name with a space needs quotes in every shell: <code>"My Notes.txt"</code>. In Bash/Zsh and PowerShell, <b>double quotes expand variables, single quotes do not</b>. CMD has only double quotes and expands <code>%VAR%</code> everywhere.</p>
+</section><section id="bash"><h2>3. Bash (Linux)</h2><p>Bash is the default shell on most Linux systems and many servers. Each lesson has a <b>Try</b> button; after it runs, keep typing in the same terminal to experiment.</p><div class="lesson" data-sh="bash"><h4>Look around <span class="badge b-bash">Bash</span></h4><div><p><code>pwd</code> prints where you are, <code>ls</code> lists files, <code>ls -la</code> shows hidden files and details, <code>cd</code> changes folder. <code>cd</code> alone (or <code>cd ~</code>) goes home, <code>cd -</code> goes back to the previous folder.</p></div><pre class="code">pwd
+ls
+ls -la
+cd projects
+pwd
+cd ..
+cd -
+cd ~</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;pwd&quot;, &quot;ls&quot;, &quot;ls -la&quot;, &quot;cd projects&quot;, &quot;pwd&quot;, &quot;cd ..&quot;, &quot;cd -&quot;, &quot;cd ~&quot;], &quot;note&quot;: &quot;Look around&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Create folders and files <span class="badge b-bash">Bash</span></h4><div><p><code>mkdir -p</code> creates nested folders in one go. <code>touch</code> creates an empty file. <code>&gt;</code> writes text and <code>&gt;&gt;</code> appends.</p></div><pre class="code">mkdir -p lab-b2/notes
+cd lab-b2
+touch a.txt b.txt
+echo &quot;first line&quot; &gt; a.txt
+echo &quot;second line&quot; &gt;&gt; a.txt
+cat a.txt
+ls</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b2/notes&quot;, &quot;cd lab-b2&quot;, &quot;touch a.txt b.txt&quot;, &quot;echo \&quot;first line\&quot; &gt; a.txt&quot;, &quot;echo \&quot;second line\&quot; &gt;&gt; a.txt&quot;, &quot;cat a.txt&quot;, &quot;ls&quot;], &quot;note&quot;: &quot;Create folders and files&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Copy, move, rename, delete <span class="badge b-bash">Bash</span></h4><div><p><code>mv</code> is used both for moving and renaming. <code>rm</code> deletes <b>permanently</b> (there is no recycle bin). <code>rm -r</code> deletes a folder and everything inside.</p></div><pre class="code">mkdir -p lab-b3/notes
+cd lab-b3
+echo hello &gt; a.txt
+cp a.txt c.txt
+mv c.txt notes/c.txt
+mv a.txt renamed.txt
+ls . notes
+rm renamed.txt
+rm -r notes
+ls</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b3/notes&quot;, &quot;cd lab-b3&quot;, &quot;echo hello &gt; a.txt&quot;, &quot;cp a.txt c.txt&quot;, &quot;mv c.txt notes/c.txt&quot;, &quot;mv a.txt renamed.txt&quot;, &quot;ls . notes&quot;, &quot;rm renamed.txt&quot;, &quot;rm -r notes&quot;, &quot;ls&quot;], &quot;note&quot;: &quot;Copy, move, rename, delete&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Look inside files <span class="badge b-bash">Bash</span></h4><div><p><code>cat</code> prints a file, <code>head</code>/<code>tail</code> show the first/last lines, <code>wc</code> counts lines, words and bytes, <code>nl</code> numbers lines. <code>printf</code> understands <code>\n</code>.</p></div><pre class="code">mkdir -p lab-b4
+cd lab-b4
+printf &#x27;one\ntwo\nthree\nfour\n&#x27; &gt; n.txt
+head -n 2 n.txt
+tail -n 1 n.txt
+wc -l n.txt
+nl n.txt</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b4&quot;, &quot;cd lab-b4&quot;, &quot;printf &#x27;one\\ntwo\\nthree\\nfour\\n&#x27; &gt; n.txt&quot;, &quot;head -n 2 n.txt&quot;, &quot;tail -n 1 n.txt&quot;, &quot;wc -l n.txt&quot;, &quot;nl n.txt&quot;], &quot;note&quot;: &quot;Look inside files&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Pipes: build tools from small tools <span class="badge b-bash">Bash</span></h4><div><p>Each small tool does one job; a pipe chains them. Below: sort the fruit, count duplicates, then count lines that match.</p></div><pre class="code">mkdir -p lab-b5
+cd lab-b5
+printf &#x27;pear\napple\nfig\napple\n&#x27; &gt; f.txt
+sort f.txt
+sort f.txt | uniq -c
+grep -c apple f.txt
+cat f.txt | tr a-z A-Z</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b5&quot;, &quot;cd lab-b5&quot;, &quot;printf &#x27;pear\\napple\\nfig\\napple\\n&#x27; &gt; f.txt&quot;, &quot;sort f.txt&quot;, &quot;sort f.txt | uniq -c&quot;, &quot;grep -c apple f.txt&quot;, &quot;cat f.txt | tr a-z A-Z&quot;], &quot;note&quot;: &quot;Pipes: build tools from small tools&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>grep, cut, awk, sed on a CSV <span class="badge b-bash">Bash</span></h4><div><p><code>grep</code> finds lines, <code>cut</code> picks columns, <code>awk</code> is a tiny programming language for columns (<code>$1</code>, <code>$2</code>, <code>NR</code> = line number), and <code>sed</code> edits streams (<code>s/old/new/</code>).</p></div><pre class="code">mkdir -p lab-b6
+cd lab-b6
+printf &#x27;Ann,30,Pune\nBob,25,Delhi\nCy,41,Pune\n&#x27; &gt; p.csv
+cut -d, -f1,3 p.csv
+grep Pune p.csv
+awk -F, &#x27;{print $1 &quot; is &quot; $2}&#x27; p.csv
+awk -F, &#x27;{s+=$2} END {print &quot;average:&quot;, s/NR}&#x27; p.csv
+sed &#x27;s/Pune/Mumbai/&#x27; p.csv
+sort -t, -k2 -n p.csv</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b6&quot;, &quot;cd lab-b6&quot;, &quot;printf &#x27;Ann,30,Pune\\nBob,25,Delhi\\nCy,41,Pune\\n&#x27; &gt; p.csv&quot;, &quot;cut -d, -f1,3 p.csv&quot;, &quot;grep Pune p.csv&quot;, &quot;awk -F, &#x27;{print $1 \&quot; is \&quot; $2}&#x27; p.csv&quot;, &quot;awk -F, &#x27;{s+=$2} END {print \&quot;average:\&quot;, s/NR}&#x27; p.csv&quot;, &quot;sed &#x27;s/Pune/Mumbai/&#x27; p.csv&quot;, &quot;sort -t, -k2 -n p.csv&quot;], &quot;note&quot;: &quot;grep, cut, awk, sed on a CSV&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Variables, quoting and arithmetic <span class="badge b-bash">Bash</span></h4><div><p>No spaces around <code>=</code>. Use <code>$name</code> or <code>${name}</code>. Double quotes expand, single quotes do not. <code>$(command)</code> captures output; <code>$((...))</code> does integer maths. <code>${var:-default}</code> supplies a fallback.</p></div><pre class="code">name=Ann
+echo &quot;Hello $name&quot;
+echo &#x27;Hello $name&#x27;
+echo &quot;Year: $(date +%Y)&quot;
+echo $((6*7))
+echo ${name:-nobody} ${nothing:-default}
+export GREETING=hi
+env | grep GREETING
+echo ${#name}</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;name=Ann&quot;, &quot;echo \&quot;Hello $name\&quot;&quot;, &quot;echo &#x27;Hello $name&#x27;&quot;, &quot;echo \&quot;Year: $(date +%Y)\&quot;&quot;, &quot;echo $((6*7))&quot;, &quot;echo ${name:-nobody} ${nothing:-default}&quot;, &quot;export GREETING=hi&quot;, &quot;env | grep GREETING&quot;, &quot;echo ${#name}&quot;], &quot;note&quot;: &quot;Variables, quoting and arithmetic&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Wildcards and brace expansion <span class="badge b-bash">Bash</span></h4><div><p>The <b>shell</b>, not the command, expands <code>*</code> and <code>?</code> and <code>{a,b}</code> before the command runs.</p></div><pre class="code">mkdir -p lab-b8
+cd lab-b8
+touch a1 a2 a3 b1
+ls a*
+ls ?1
+echo file{1..3}.txt
+touch report-{jan,feb}.txt
+ls
+echo ~</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b8&quot;, &quot;cd lab-b8&quot;, &quot;touch a1 a2 a3 b1&quot;, &quot;ls a*&quot;, &quot;ls ?1&quot;, &quot;echo file{1..3}.txt&quot;, &quot;touch report-{jan,feb}.txt&quot;, &quot;ls&quot;, &quot;echo ~&quot;], &quot;note&quot;: &quot;Wildcards and brace expansion&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Conditions <span class="badge b-bash">Bash</span></h4><div><p><code>[ ... ]</code> and <code>[[ ... ]]</code> test things. Common tests: <code>-f</code> file exists, <code>-d</code> directory, <code>-z</code> empty string, <code>-eq -ne -gt -lt</code> numbers, <code>==</code> strings. <code>&amp;&amp;</code> runs the next command only on success, <code>||</code> only on failure.</p></div><pre class="code">touch flag
+if [ -f flag ]; then echo &quot;flag exists&quot;; else echo &quot;no flag&quot;; fi
+[ 5 -gt 3 ] &amp;&amp; echo &quot;5 is bigger&quot;
+x=7; if [[ $x -gt 5 &amp;&amp; $x -lt 10 ]]; then echo &quot;x is in range&quot;; fi
+case &quot;$x&quot; in 7) echo seven;; *) echo other;; esac
+mkdir d9 &amp;&amp; echo &quot;created&quot; || echo &quot;failed&quot;
+mkdir d9 &amp;&amp; echo &quot;created&quot; || echo &quot;failed&quot;</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;touch flag&quot;, &quot;if [ -f flag ]; then echo \&quot;flag exists\&quot;; else echo \&quot;no flag\&quot;; fi&quot;, &quot;[ 5 -gt 3 ] &amp;&amp; echo \&quot;5 is bigger\&quot;&quot;, &quot;x=7; if [[ $x -gt 5 &amp;&amp; $x -lt 10 ]]; then echo \&quot;x is in range\&quot;; fi&quot;, &quot;case \&quot;$x\&quot; in 7) echo seven;; *) echo other;; esac&quot;, &quot;mkdir d9 &amp;&amp; echo \&quot;created\&quot; || echo \&quot;failed\&quot;&quot;, &quot;mkdir d9 &amp;&amp; echo \&quot;created\&quot; || echo \&quot;failed\&quot;&quot;], &quot;note&quot;: &quot;Conditions&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Loops <span class="badge b-bash">Bash</span></h4><div><p><code>for</code> walks a list, <code>while</code> repeats while a test passes. <code>break</code> and <code>continue</code> work as in other languages.</p></div><pre class="code">for i in 1 2 3; do echo &quot;n=$i&quot;; done
+mkdir -p lab-b10 &amp;&amp; cd lab-b10 &amp;&amp; touch x.txt y.txt
+for f in *.txt; do echo &quot;file: $f&quot;; done
+i=0; while [ $i -lt 3 ]; do echo &quot;i=$i&quot;; i=$((i+1)); done
+for ((k=1; k&lt;=3; k++)); do echo &quot;k=$k&quot;; done
+seq 1 5 | while read n; do echo $((n*n)); done</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;for i in 1 2 3; do echo \&quot;n=$i\&quot;; done&quot;, &quot;mkdir -p lab-b10 &amp;&amp; cd lab-b10 &amp;&amp; touch x.txt y.txt&quot;, &quot;for f in *.txt; do echo \&quot;file: $f\&quot;; done&quot;, &quot;i=0; while [ $i -lt 3 ]; do echo \&quot;i=$i\&quot;; i=$((i+1)); done&quot;, &quot;for ((k=1; k&lt;=3; k++)); do echo \&quot;k=$k\&quot;; done&quot;, &quot;seq 1 5 | while read n; do echo $((n*n)); done&quot;], &quot;note&quot;: &quot;Loops&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Functions and arrays <span class="badge b-bash">Bash</span></h4><div><p>Functions take positional arguments <code>$1 $2 ...</code>; <code>$#</code> is the count and <code>$@</code> is all of them. Arrays: <code>${arr[0]}</code>, <code>${arr[@]}</code>, <code>${#arr[@]}</code>. Bash arrays start at <b>0</b>.</p></div><pre class="code">greet() { echo &quot;Hi $1, you passed $# args&quot;; }
+greet Ann Bob
+arr=(red green blue)
+echo ${arr[1]}
+echo ${#arr[@]}
+echo ${arr[@]}
+arr+=(black)
+for c in &quot;${arr[@]}&quot;; do echo &quot;colour: $c&quot;; done</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;greet() { echo \&quot;Hi $1, you passed $# args\&quot;; }&quot;, &quot;greet Ann Bob&quot;, &quot;arr=(red green blue)&quot;, &quot;echo ${arr[1]}&quot;, &quot;echo ${#arr[@]}&quot;, &quot;echo ${arr[@]}&quot;, &quot;arr+=(black)&quot;, &quot;for c in \&quot;${arr[@]}\&quot;; do echo \&quot;colour: $c\&quot;; done&quot;], &quot;note&quot;: &quot;Functions and arrays&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>A real script file (shebang, arguments, permissions) <span class="badge b-bash">Bash</span></h4><div><p>A script is just commands in a file. The first line <code>#!/bin/bash</code> (the <i>shebang</i>) says which interpreter to use. To run it as <code>./greet.sh</code> the file needs the <b>execute permission</b> (<code>chmod +x</code>); without it you get "Permission denied". <code>bash greet.sh</code> always works because you are running <code>bash</code> itself. Try editing the file: <code>nano greet.sh</code>.</p></div><div class="fname">greet.sh</div><pre class="code file">#!/bin/bash
+# usage: ./greet.sh NAME
+if [ $# -lt 1 ]; then
+  echo &quot;usage: $0 NAME&quot;
+  exit 1
+fi
+for i in 1 2 3; do
+  echo &quot;Hello, $1! ($i)&quot;
+done
+</pre><pre class="code">cat greet.sh
+./greet.sh Ann
+chmod -x greet.sh
+./greet.sh
+bash greet.sh Bob
+chmod +x greet.sh
+./greet.sh
+echo &quot;exit status: $?&quot;</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {&quot;greet.sh&quot;: &quot;#!/bin/bash\n# usage: ./greet.sh NAME\nif [ $# -lt 1 ]; then\n  echo \&quot;usage: $0 NAME\&quot;\n  exit 1\nfi\nfor i in 1 2 3; do\n  echo \&quot;Hello, $1! ($i)\&quot;\ndone\n&quot;}, &quot;exec&quot;: [&quot;greet.sh&quot;], &quot;cmds&quot;: [&quot;cat greet.sh&quot;, &quot;./greet.sh Ann&quot;, &quot;chmod -x greet.sh&quot;, &quot;./greet.sh&quot;, &quot;bash greet.sh Bob&quot;, &quot;chmod +x greet.sh&quot;, &quot;./greet.sh&quot;, &quot;echo \&quot;exit status: $?\&quot;&quot;], &quot;note&quot;: &quot;A real script file (shebang, arguments, permissions)&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Exit codes <span class="badge b-bash">Bash</span></h4><div><p><code>$?</code> holds the exit status of the previous command. Scripts use <code>exit N</code> to report success or failure to whoever called them.</p></div><pre class="code">ls /nonexistent
+echo &quot;status: $?&quot;
+true; echo &quot;true gives $?&quot;
+false; echo &quot;false gives $?&quot;
+false || echo &quot;this runs because false failed&quot;
+grep -q root /etc/passwd 2&gt;/dev/null; echo &quot;grep status: $?&quot;</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;ls /nonexistent&quot;, &quot;echo \&quot;status: $?\&quot;&quot;, &quot;true; echo \&quot;true gives $?\&quot;&quot;, &quot;false; echo \&quot;false gives $?\&quot;&quot;, &quot;false || echo \&quot;this runs because false failed\&quot;&quot;, &quot;grep -q root /etc/passwd 2&gt;/dev/null; echo \&quot;grep status: $?\&quot;&quot;], &quot;note&quot;: &quot;Exit codes&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Here-documents and redirecting errors <span class="badge b-bash">Bash</span></h4><div><p><code>&lt;&lt;EOF</code> feeds the following lines to a command until the word <code>EOF</code>. <code>2&gt;</code> redirects error messages; <code>/dev/null</code> throws output away.</p></div><pre class="code">cat &lt;&lt;&#x27;EOF&#x27; &gt; note.txt
+Line one
+Line two with $dollar kept literally
+EOF
+cat note.txt
+ls /nope 2&gt; errors.log
+cat errors.log
+ls /nope 2&gt;/dev/null; echo done
+echo out; ls /nope 2&gt;&amp;1 | wc -l</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;cat &lt;&lt;&#x27;EOF&#x27; &gt; note.txt\nLine one\nLine two with $dollar kept literally\nEOF&quot;, &quot;cat note.txt&quot;, &quot;ls /nope 2&gt; errors.log&quot;, &quot;cat errors.log&quot;, &quot;ls /nope 2&gt;/dev/null; echo done&quot;, &quot;echo out; ls /nope 2&gt;&amp;1 | wc -l&quot;], &quot;note&quot;: &quot;Here-documents and redirecting errors&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Find files and show a tree <span class="badge b-bash">Bash</span></h4><div><p><code>find</code> walks folders: <code>-name</code>, <code>-type f|d</code>. <code>tree</code> draws the folder structure and <code>du -sh</code> sizes it.</p></div><pre class="code">mkdir -p lab-b15/p/q
+cd lab-b15
+touch p/q/z.txt p/y.txt
+find p -name &quot;*.txt&quot;
+find . -type d
+tree p
+du -sh p</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir -p lab-b15/p/q&quot;, &quot;cd lab-b15&quot;, &quot;touch p/q/z.txt p/y.txt&quot;, &quot;find p -name \&quot;*.txt\&quot;&quot;, &quot;find . -type d&quot;, &quot;tree p&quot;, &quot;du -sh p&quot;], &quot;note&quot;: &quot;Find files and show a tree&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Aliases, history and which <span class="badge b-bash">Bash</span></h4><div><p><code>alias</code> gives a command a nickname (for this session). <code>history</code> lists previous commands and <code>!!</code> repeats the last one. <code>type</code>/<code>which</code> tell you what a name means.</p></div><pre class="code">alias ll=&#x27;ls -la&#x27;
+ll
+type ll
+type cd
+which ls
+history | tail -n 3</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;alias ll=&#x27;ls -la&#x27;&quot;, &quot;ll&quot;, &quot;type ll&quot;, &quot;type cd&quot;, &quot;which ls&quot;, &quot;history | tail -n 3&quot;], &quot;note&quot;: &quot;Aliases, history and which&quot;}">&#9654; Try it in the playground</button></div>
+<h3>Commands available in the Bash/Zsh tabs</h3>
+<p><code>ls cat mkdir rmdir touch rm cp mv ln chmod head tail wc grep sort uniq cut tr tee sed awk find xargs basename dirname realpath seq sleep date cal whoami id hostname uname env printenv tree du df free uptime ps top kill diff cmp file stat nl column expr bc yes md5sum sha1sum sha256sum echo printf read test [ [[ cd pwd export unset local declare let shift set alias source eval exec type which history clear man help git nano vi vim</code> and more. <code>man cmd</code> or <code>help</code> gives a short built-in help page.</p>
+</section><section id="sh"><h2>4. sh (Bourne shell)</h2><p>The Bourne shell (<code>sh</code>) is the ancestor of Bash, ksh and zsh and the standard for portable scripts. Here the <b>sh</b> tab behaves like a strict POSIX shell (think <code>dash</code>, the <code>/bin/sh</code> of Debian and Ubuntu): no arrays, no <code>[[ ]]</code>, no brace expansion, no <code>source</code> (use <code>.</code>). It shares the Linux disk with Bash.</p><div class="lesson" data-sh="sh"><h4>sh has no arrays, no [[ ]], no brace expansion <span class="badge b-sh">sh</span></h4><div><p>The Bourne/POSIX shell is small on purpose. Things you may know from Bash simply do not exist, and the messages say so. Compare with the Bash tab.</p></div><pre class="code">echo {a,b}
+[[ 1 -eq 1 ]]
+arr=(1 2 3)
+x=5; [ &quot;$x&quot; -eq 5 ] &amp;&amp; echo &quot;test ok&quot;
+echo $0</pre><button class="try" data-p="{&quot;shell&quot;: &quot;sh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;echo {a,b}&quot;, &quot;[[ 1 -eq 1 ]]&quot;, &quot;arr=(1 2 3)&quot;, &quot;x=5; [ \&quot;$x\&quot; -eq 5 ] &amp;&amp; echo \&quot;test ok\&quot;&quot;, &quot;echo $0&quot;], &quot;note&quot;: &quot;sh has no arrays, no [[ ]], no brace expansion&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="sh"><h4>A portable #!/bin/sh script <span class="badge b-sh">sh</span></h4><div><p>Scripts meant to run anywhere start with <code>#!/bin/sh</code> and stick to POSIX features: <code>[ ]</code>, <code>case</code>, <code>for</code>, <code>${var:-default}</code>, <code>$(( ))</code>.</p></div><div class="fname">lab-sh2/portable.sh</div><pre class="code file">#!/bin/sh
+name=${1:-world}
+echo &quot;Hello, $name&quot;
+n=0
+for f in one two three; do
+  n=$((n + 1))
+  echo &quot;item $n: $f&quot;
+done
+case &quot;$name&quot; in
+  A*) echo &quot;starts with A&quot; ;;
+  *) echo &quot;does not start with A&quot; ;;
+esac
+</pre><pre class="code">cd lab-sh2
+./portable.sh
+./portable.sh Ann
+sh portable.sh Bob</pre><button class="try" data-p="{&quot;shell&quot;: &quot;sh&quot;, &quot;files&quot;: {&quot;lab-sh2/portable.sh&quot;: &quot;#!/bin/sh\nname=${1:-world}\necho \&quot;Hello, $name\&quot;\nn=0\nfor f in one two three; do\n  n=$((n + 1))\n  echo \&quot;item $n: $f\&quot;\ndone\ncase \&quot;$name\&quot; in\n  A*) echo \&quot;starts with A\&quot; ;;\n  *) echo \&quot;does not start with A\&quot; ;;\nesac\n&quot;}, &quot;exec&quot;: [&quot;lab-sh2/portable.sh&quot;], &quot;cmds&quot;: [&quot;cd lab-sh2&quot;, &quot;./portable.sh&quot;, &quot;./portable.sh Ann&quot;, &quot;sh portable.sh Bob&quot;], &quot;note&quot;: &quot;A portable #!/bin/sh script&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="sh"><h4>Bashisms break under sh <span class="badge b-sh">sh</span></h4><div><p>A <b>bashism</b> is a Bash-only feature used in a script that claims to be <code>sh</code>. Run the same file with <code>bash</code> and with <code>sh</code> and watch it fail on the second.</p></div><div class="fname">lab-sh3/bashism.sh</div><pre class="code file">#!/bin/sh
+fruits=(apple pear)
+echo &quot;${fruits[0]}&quot;
+</pre><pre class="code">cd lab-sh3
+bash bashism.sh
+sh bashism.sh</pre><button class="try" data-p="{&quot;shell&quot;: &quot;sh&quot;, &quot;files&quot;: {&quot;lab-sh3/bashism.sh&quot;: &quot;#!/bin/sh\nfruits=(apple pear)\necho \&quot;${fruits[0]}\&quot;\n&quot;}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;cd lab-sh3&quot;, &quot;bash bashism.sh&quot;, &quot;sh bashism.sh&quot;], &quot;note&quot;: &quot;Bashisms break under sh&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="sh"><h4>printf is more portable than echo -e <span class="badge b-sh">sh</span></h4><div><p>The behaviour of <code>echo</code> with backslashes differs between shells. <code>printf</code> behaves the same everywhere, so portable scripts prefer it.</p></div><pre class="code">printf &quot;%s has %d letters\n&quot; hello 5
+printf &quot;a\tb\n&quot;
+echo &quot;a\tb&quot;</pre><button class="try" data-p="{&quot;shell&quot;: &quot;sh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;printf \&quot;%s has %d letters\\n\&quot; hello 5&quot;, &quot;printf \&quot;a\\tb\\n\&quot;&quot;, &quot;echo \&quot;a\\tb\&quot;&quot;], &quot;note&quot;: &quot;printf is more portable than echo -e&quot;}">&#9654; Try it in the playground</button></div><div class="tip"><b>Rule of thumb:</b> if the script says <code>#!/bin/sh</code>, write POSIX only. If you need arrays or <code>[[ ]]</code>, say <code>#!/bin/bash</code>.</div></section><section id="ksh"><h2>5. ksh (Korn shell)</h2><p>David Korn's shell (1983) merged the best of the Bourne shell and the C shell. It introduced <code>[[ ]]</code>, arrays, <code>$(( ))</code>, <code>print</code> and command-line editing, and the POSIX shell standard is based on it. Bash and zsh borrowed heavily from it.</p><div class="lesson" data-sh="ksh"><h4>print, typeset and whence <span class="badge b-ksh">ksh</span></h4><div><p>The Korn shell added <code>print</code> (a safer echo), <code>typeset</code> (typed variables) and <code>whence</code> (like <code>type</code>). Much of Bash was copied from ksh.</p></div><pre class="code">print hello
+typeset -i n=7
+print $((n * 6))
+whence ls
+whence cd</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ksh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;print hello&quot;, &quot;typeset -i n=7&quot;, &quot;print $((n * 6))&quot;, &quot;whence ls&quot;, &quot;whence cd&quot;], &quot;note&quot;: &quot;print, typeset and whence&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ksh"><h4>ksh arrays start at 0 <span class="badge b-ksh">ksh</span></h4><div><p>Like Bash (and unlike Zsh), ksh arrays are indexed from 0. <code>${#a[@]}</code> is the length.</p></div><pre class="code">a=(red green blue)
+print ${a[0]}
+print ${a[2]}
+print ${#a[@]}
+print ${a[@]}</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ksh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;a=(red green blue)&quot;, &quot;print ${a[0]}&quot;, &quot;print ${a[2]}&quot;, &quot;print ${#a[@]}&quot;, &quot;print ${a[@]}&quot;], &quot;note&quot;: &quot;ksh arrays start at 0&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ksh"><h4>[[ ]] pattern tests <span class="badge b-ksh">ksh</span></h4><div><p><code>[[ ... ]]</code> came from ksh. The right side of <code>==</code> is a pattern, and no quoting worries about empty variables.</p></div><pre class="code">f=report.txt
+[[ $f == *.txt ]] &amp;&amp; print &quot;text file&quot;
+[[ -z $nothing ]] &amp;&amp; print &quot;empty variable is fine&quot;
+if [[ $f == r* &amp;&amp; -n $f ]]; then print starts with r; fi</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ksh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;f=report.txt&quot;, &quot;[[ $f == *.txt ]] &amp;&amp; print \&quot;text file\&quot;&quot;, &quot;[[ -z $nothing ]] &amp;&amp; print \&quot;empty variable is fine\&quot;&quot;, &quot;if [[ $f == r* &amp;&amp; -n $f ]]; then print starts with r; fi&quot;], &quot;note&quot;: &quot;[[ ]] pattern tests&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ksh"><h4>A ksh script <span class="badge b-ksh">ksh</span></h4><div><p>The shebang picks the interpreter: <code>#!/bin/ksh</code>. Run it directly, or pass it to <code>ksh</code>.</p></div><div class="fname">lab-ksh4/count.ksh</div><pre class="code file">#!/bin/ksh
+typeset -i i=1
+max=${1:-3}
+while (( i &lt;= max )); do
+  print &quot;count $i&quot;
+  (( i += 1 ))
+done
+print &quot;done&quot;
+</pre><pre class="code">cd lab-ksh4
+./count.ksh 3
+ksh count.ksh 2</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ksh&quot;, &quot;files&quot;: {&quot;lab-ksh4/count.ksh&quot;: &quot;#!/bin/ksh\ntypeset -i i=1\nmax=${1:-3}\nwhile (( i &lt;= max )); do\n  print \&quot;count $i\&quot;\n  (( i += 1 ))\ndone\nprint \&quot;done\&quot;\n&quot;}, &quot;exec&quot;: [&quot;lab-ksh4/count.ksh&quot;], &quot;cmds&quot;: [&quot;cd lab-ksh4&quot;, &quot;./count.ksh 3&quot;, &quot;ksh count.ksh 2&quot;], &quot;note&quot;: &quot;A ksh script&quot;}">&#9654; Try it in the playground</button></div></section><section id="csh"><h2>6. csh (C shell)</h2><p>Bill Joy's C shell (BSD, 1978) has a syntax modelled on the C language: <code>if (...) then</code>, <code>foreach</code>, <code>@ n = ...</code>, <code>set x = 1</code>. It was the first shell with history and aliases for interactive use, but it is rarely used for scripting today. Operating-system courses teach it for comparison. Its prompt ends in <code>%</code>.</p><div class="lesson" data-sh="csh"><h4>Variables: set and setenv <span class="badge b-csh">csh</span></h4><div><p>csh does <b>not</b> use <code>NAME=value</code>. Shell variables use <code>set name = value</code>; environment variables use <code>setenv NAME value</code>. Lists go in parentheses and <code>$#list</code> counts them. <code>$?name</code> tells whether a variable exists.</p></div><pre class="code">set name = Ann
+echo Hello $name
+set colors = (red green blue)
+echo $#colors $colors[2] $colors
+setenv EDITOR vim
+printenv EDITOR
+echo $?name $?nothing
+unset name
+echo $name</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;set name = Ann&quot;, &quot;echo Hello $name&quot;, &quot;set colors = (red green blue)&quot;, &quot;echo $#colors $colors[2] $colors&quot;, &quot;setenv EDITOR vim&quot;, &quot;printenv EDITOR&quot;, &quot;echo $?name $?nothing&quot;, &quot;unset name&quot;, &quot;echo $name&quot;], &quot;note&quot;: &quot;Variables: set and setenv&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>Arithmetic with @ <span class="badge b-csh">csh</span></h4><div><p>Math uses the <code>@</code> builtin: <code>@ n = $n * 2 + 1</code>, <code>@ n++</code>. Comparisons use C-like operators in expressions.</p></div><pre class="code">set n = 3
+@ n = $n * 2 + 1
+echo $n
+@ n++
+echo $n
+@ half = $n / 2
+echo $half</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;set n = 3&quot;, &quot;@ n = $n * 2 + 1&quot;, &quot;echo $n&quot;, &quot;@ n++&quot;, &quot;echo $n&quot;, &quot;@ half = $n / 2&quot;, &quot;echo $half&quot;], &quot;note&quot;: &quot;Arithmetic with @&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>foreach loops <span class="badge b-csh">csh</span></h4><div><p><code>foreach var (list) ... end</code> is csh's for-loop. The list can come from a glob or a command.</p></div><pre class="code">mkdir lab-csh3
+cd lab-csh3
+touch a.txt b.txt c.log
+foreach f (*.txt)
+echo file: $f
+end
+foreach n (1 2 3)
+@ sq = $n * $n
+echo $n squared is $sq
+end</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-csh3&quot;, &quot;cd lab-csh3&quot;, &quot;touch a.txt b.txt c.log&quot;, &quot;foreach f (*.txt)&quot;, &quot;echo file: $f&quot;, &quot;end&quot;, &quot;foreach n (1 2 3)&quot;, &quot;@ sq = $n * $n&quot;, &quot;echo $n squared is $sq&quot;, &quot;end&quot;], &quot;note&quot;: &quot;foreach loops&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>if / then / else and file tests <span class="badge b-csh">csh</span></h4><div><p>Conditions go in parentheses. File tests use <code>-e -f -d -r -x -z</code>. A one-line <code>if (cond) command</code> needs no <code>then</code>; the multi-line form needs <code>then</code> and <code>endif</code>.</p></div><pre class="code">mkdir lab-csh4
+cd lab-csh4
+echo data &gt; f.txt
+if (-e f.txt) echo f.txt exists
+if (-d f.txt) then
+echo is a directory
+else if (-f f.txt) then
+echo is a regular file
+else
+echo something else
+endif
+set n = 7
+if ($n &gt; 5 &amp;&amp; $n &lt; 10) echo between 5 and 10</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-csh4&quot;, &quot;cd lab-csh4&quot;, &quot;echo data &gt; f.txt&quot;, &quot;if (-e f.txt) echo f.txt exists&quot;, &quot;if (-d f.txt) then&quot;, &quot;echo is a directory&quot;, &quot;else if (-f f.txt) then&quot;, &quot;echo is a regular file&quot;, &quot;else&quot;, &quot;echo something else&quot;, &quot;endif&quot;, &quot;set n = 7&quot;, &quot;if ($n &gt; 5 &amp;&amp; $n &lt; 10) echo between 5 and 10&quot;], &quot;note&quot;: &quot;if / then / else and file tests&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>while and switch <span class="badge b-csh">csh</span></h4><div><p><code>while (cond) ... end</code> loops; <code>switch</code> matches a string against patterns, with <code>breaksw</code> ending each case.</p></div><pre class="code">set i = 0
+while ($i &lt; 3)
+@ i++
+echo pass $i
+end
+set animal = cat
+switch ($animal)
+case d*:
+echo starts with d
+breaksw
+case c*:
+echo starts with c
+breaksw
+default:
+echo unknown
+endsw</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;set i = 0&quot;, &quot;while ($i &lt; 3)&quot;, &quot;@ i++&quot;, &quot;echo pass $i&quot;, &quot;end&quot;, &quot;set animal = cat&quot;, &quot;switch ($animal)&quot;, &quot;case d*:&quot;, &quot;echo starts with d&quot;, &quot;breaksw&quot;, &quot;case c*:&quot;, &quot;echo starts with c&quot;, &quot;breaksw&quot;, &quot;default:&quot;, &quot;echo unknown&quot;, &quot;endsw&quot;], &quot;note&quot;: &quot;while and switch&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>A csh script <span class="badge b-csh">csh</span></h4><div><p>csh scripts start with <code>#!/bin/csh</code>. Arguments arrive in <code>$argv</code> (<code>$1</code> works too); the exit code is <code>$status</code>, not <code>$?</code>.</p></div><div class="fname">lab-csh6/greet.csh</div><pre class="code file">#!/bin/csh
+if ($#argv == 0) then
+  echo usage: greet.csh name...
+  exit 1
+endif
+foreach who ($argv)
+  echo Hello, $who
+end
+echo $#argv people greeted
+</pre><pre class="code">cd lab-csh6
+./greet.csh Ann Bob
+echo $status
+csh greet.csh Zoe</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {&quot;lab-csh6/greet.csh&quot;: &quot;#!/bin/csh\nif ($#argv == 0) then\n  echo usage: greet.csh name...\n  exit 1\nendif\nforeach who ($argv)\n  echo Hello, $who\nend\necho $#argv people greeted\n&quot;}, &quot;exec&quot;: [&quot;lab-csh6/greet.csh&quot;], &quot;cmds&quot;: [&quot;cd lab-csh6&quot;, &quot;./greet.csh Ann Bob&quot;, &quot;echo $status&quot;, &quot;csh greet.csh Zoe&quot;], &quot;note&quot;: &quot;A csh script&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>Aliases, pipes, redirection, backticks <span class="badge b-csh">csh</span></h4><div><p>Redirection and pipes look the same as in other shells; <code>&gt;&amp;</code> redirects stderr too, and csh has <code>noclobber</code>. Aliases are <code>alias name 'command'</code> (no equals sign).</p></div><pre class="code">mkdir lab-csh7
+cd lab-csh7
+echo one &gt; f.txt
+echo two &gt;&gt; f.txt
+cat f.txt | wc -l
+alias ll &#x27;ls -l&#x27;
+ll
+set count = `cat f.txt | wc -l`
+echo lines: $count
+set noclobber
+echo again &gt; f.txt
+echo forced &gt;! f.txt
+cat f.txt</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-csh7&quot;, &quot;cd lab-csh7&quot;, &quot;echo one &gt; f.txt&quot;, &quot;echo two &gt;&gt; f.txt&quot;, &quot;cat f.txt | wc -l&quot;, &quot;alias ll &#x27;ls -l&#x27;&quot;, &quot;ll&quot;, &quot;set count = `cat f.txt | wc -l`&quot;, &quot;echo lines: $count&quot;, &quot;set noclobber&quot;, &quot;echo again &gt; f.txt&quot;, &quot;echo forced &gt;! f.txt&quot;, &quot;cat f.txt&quot;], &quot;note&quot;: &quot;Aliases, pipes, redirection, backticks&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="csh"><h4>csh error messages <span class="badge b-csh">csh</span></h4><div><p>csh messages are short and have their own wording: <code>Command not found.</code>, <code>Undefined variable.</code>, <code>No match.</code>. An unmatched glob is an error, as in zsh.</p></div><pre class="code">foo
+echo $nothing
+ls *.zzz
+cd /nowhere
+if (1 +) echo x</pre><button class="try" data-p="{&quot;shell&quot;: &quot;csh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;foo&quot;, &quot;echo $nothing&quot;, &quot;ls *.zzz&quot;, &quot;cd /nowhere&quot;, &quot;if (1 +) echo x&quot;], &quot;note&quot;: &quot;csh error messages&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="tip"><b>Famous advice:</b> use csh interactively if you like it, but write scripts in sh or Bash.</div></section><section id="compare"><h2>7. Shell family comparison</h2><p>The Unix/Linux shells most commonly taught in operating-system courses are all here: the <b>Bourne shell (sh)</b>, <b>C shell (csh)</b>, <b>Korn shell (ksh)</b> and <b>Bourne-Again shell (bash)</b>, plus zsh (macOS default).</p>
+<div class="tablewrap"><table class="cheat"><tr><th></th><th>sh</th><th>bash</th><th>ksh</th><th>zsh</th><th>csh</th></tr>
+<tr><td>Year / author</td><td>1977 Bourne</td><td>1989 Fox (GNU)</td><td>1983 Korn</td><td>1990 Falstad</td><td>1978 Joy (BSD)</td></tr>
+<tr><td>Set a variable</td><td><code>x=5</code></td><td><code>x=5</code></td><td><code>x=5</code></td><td><code>x=5</code></td><td><code>set x = 5</code></td></tr>
+<tr><td>Environment var</td><td><code>export X=5</code></td><td><code>export X=5</code></td><td><code>export X=5</code></td><td><code>export X=5</code></td><td><code>setenv X 5</code></td></tr>
+<tr><td>Arithmetic</td><td><code>$((x+1))</code></td><td><code>$((x+1))</code></td><td><code>$((x+1))</code></td><td><code>$((x+1))</code></td><td><code>@ x = $x + 1</code></td></tr>
+<tr><td>if</td><td><code>if [ c ]; then ... fi</code></td><td><code>if [[ c ]]; then ... fi</code></td><td><code>if [[ c ]]; then ... fi</code></td><td><code>if [[ c ]]; then ... fi</code></td><td><code>if (c) then ... endif</code></td></tr>
+<tr><td>for loop</td><td><code>for i in a b; do ... done</code></td><td>same</td><td>same</td><td>same</td><td><code>foreach i (a b) ... end</code></td></tr>
+<tr><td>Arrays</td><td>no</td><td>yes (from 0)</td><td>yes (from 0)</td><td>yes (from 1)</td><td>lists <code>(a b)</code> (from 1)</td></tr>
+<tr><td><code>[[ ]]</code></td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>Brace expansion</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Last exit code</td><td><code>$?</code></td><td><code>$?</code></td><td><code>$?</code></td><td><code>$?</code></td><td><code>$status</code></td></tr>
+<tr><td>Alias</td><td><code>alias l='ls -l'</code></td><td>same</td><td>same</td><td>same</td><td><code>alias l 'ls -l'</code></td></tr>
+<tr><td>Unknown command</td><td><code>sh: 1: x: not found</code></td><td><code>bash: x: command not found</code></td><td><code>ksh: x: not found</code></td><td><code>zsh: command not found: x</code></td><td><code>x: Command not found.</code></td></tr>
+<tr><td>Prompt ends with</td><td><code>$</code></td><td><code>$</code></td><td><code>$</code></td><td><code>%</code></td><td><code>%</code></td></tr>
+<tr><td>Shebang</td><td><code>#!/bin/sh</code></td><td><code>#!/bin/bash</code></td><td><code>#!/bin/ksh</code></td><td><code>#!/bin/zsh</code></td><td><code>#!/bin/csh</code></td></tr>
+<tr><td>Startup file</td><td><code>~/.profile</code></td><td><code>~/.bashrc</code></td><td><code>~/.kshrc</code></td><td><code>~/.zshrc</code></td><td><code>~/.cshrc</code></td></tr></table></div>
+<div class="lesson" data-sh="bash"><h4>The shebang picks the shell <span class="badge b-bash">Bash</span></h4><div><p>The first line <code>#!/path</code> tells the system which program runs the file. Here one script is for <b>sh</b> and one for <b>csh</b>; run both directly from Bash and each runs under its own shell. Then force the csh file through <code>sh</code> and see it fail.</p></div><div class="fname">lab-shebang/a.sh</div><pre class="code file">#!/bin/sh
+x=5
+echo &quot;sh script: x is $x&quot;
+</pre><div class="fname">lab-shebang/b.csh</div><pre class="code file">#!/bin/csh
+set x = 5
+echo &quot;csh script: x is $x&quot;
+foreach i (1 2)
+  echo loop $i
+end
+</pre><pre class="code">cd lab-shebang
+./a.sh
+./b.csh
+sh b.csh</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {&quot;lab-shebang/a.sh&quot;: &quot;#!/bin/sh\nx=5\necho \&quot;sh script: x is $x\&quot;\n&quot;, &quot;lab-shebang/b.csh&quot;: &quot;#!/bin/csh\nset x = 5\necho \&quot;csh script: x is $x\&quot;\nforeach i (1 2)\n  echo loop $i\nend\n&quot;}, &quot;exec&quot;: [&quot;lab-shebang/a.sh&quot;, &quot;lab-shebang/b.csh&quot;], &quot;cmds&quot;: [&quot;cd lab-shebang&quot;, &quot;./a.sh&quot;, &quot;./b.csh&quot;, &quot;sh b.csh&quot;], &quot;note&quot;: &quot;The shebang picks the shell&quot;}" data-err="1">&#9654; Try it in the playground</button></div></section><section id="mac"><h2>8. macOS Terminal</h2><p>The macOS Terminal is the <b>Terminal</b> tab: a window styled like Terminal.app that runs <b>zsh</b> on the Mac disk. Zsh language differences (arrays from 1, BSD <code>sed</code>, no-match errors) are in the next chapter; these lessons are about the Terminal app itself.</p><div class="lesson" data-sh="zsh"><h4>Terminal basics on a Mac <span class="badge b-zsh">macOS Terminal</span></h4><div><p>On a Mac you open <b>Terminal</b> (Applications &rarr; Utilities). It starts a <b>zsh</b> session in your home folder <code>/Users/&lt;you&gt;</code>. The title bar above shows user, folder and window size like the real Terminal window.</p></div><pre class="code">pwd
+whoami
+echo $SHELL
+sw_vers
+uname -s
+ls
+ls -a ~</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;pwd&quot;, &quot;whoami&quot;, &quot;echo $SHELL&quot;, &quot;sw_vers&quot;, &quot;uname -s&quot;, &quot;ls&quot;, &quot;ls -a ~&quot;], &quot;note&quot;: &quot;Terminal basics on a Mac&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>Homebrew, PATH and which <span class="badge b-zsh">macOS Terminal</span></h4><div><p>macOS does not ship with a package manager; most people install <b>Homebrew</b>. <code>$PATH</code> is the list of folders searched for commands; <code>which</code> tells you where a command lives.</p></div><pre class="code">brew --version
+echo $PATH
+which ls
+type cd</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;brew --version&quot;, &quot;echo $PATH&quot;, &quot;which ls&quot;, &quot;type cd&quot;], &quot;note&quot;: &quot;Homebrew, PATH and which&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>Customising zsh with ~/.zshrc <span class="badge b-zsh">macOS Terminal</span></h4><div><p><code>~/.zshrc</code> is read at the start of every Terminal window. Put aliases and exports there. Changes apply to new windows, or immediately with <code>source ~/.zshrc</code>.</p></div><pre class="code">echo &quot;alias ll=&#x27;ls -l&#x27;&quot; &gt;&gt; ~/.zshrc
+echo &quot;export GREETING=Hi&quot; &gt;&gt; ~/.zshrc
+cat ~/.zshrc
+source ~/.zshrc
+ll
+echo $GREETING</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;echo \&quot;alias ll=&#x27;ls -l&#x27;\&quot; &gt;&gt; ~/.zshrc&quot;, &quot;echo \&quot;export GREETING=Hi\&quot; &gt;&gt; ~/.zshrc&quot;, &quot;cat ~/.zshrc&quot;, &quot;source ~/.zshrc&quot;, &quot;ll&quot;, &quot;echo $GREETING&quot;], &quot;note&quot;: &quot;Customising zsh with ~/.zshrc&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>Clipboard and opening files <span class="badge b-zsh">macOS Terminal</span></h4><div><p><code>pbcopy</code> / <code>pbpaste</code> move text through the clipboard; <code>open</code> opens a file with its default app (here it opens the editor).</p></div><pre class="code">echo &quot;hello from the clipboard&quot; | pbcopy
+pbpaste
+pbpaste | wc -w
+head -2 welcome.txt</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;echo \&quot;hello from the clipboard\&quot; | pbcopy&quot;, &quot;pbpaste&quot;, &quot;pbpaste | wc -w&quot;, &quot;head -2 welcome.txt&quot;], &quot;note&quot;: &quot;Clipboard and opening files&quot;}">&#9654; Try it in the playground</button></div><h3>Terminal.app keyboard shortcuts (real Mac)</h3><table><tr><th>Keys</th><th>What it does</th></tr><tr><td>&#8984;T / &#8984;N</td><td>New tab / new window</td></tr><tr><td>&#8984;K</td><td>Clear screen and scrollback (here: Ctrl+L)</td></tr><tr><td>Ctrl+C / Ctrl+D</td><td>Stop a command / end input (same here)</td></tr><tr><td>Ctrl+A / Ctrl+E</td><td>Start / end of line (same here)</td></tr><tr><td>Tab</td><td>Complete (same here)</td></tr></table></section><section id="zsh"><h2>9. Zsh language (macOS)</h2><p>macOS uses Zsh by default since 2019. Almost everything from the Bash chapter works the same; these lessons cover what is <b>different</b>. The Mac tab has its own disk under <code>/Users/user</code>.</p><div class="lesson" data-sh="zsh"><h4>Zsh arrays start at 1 <span class="badge b-zsh">macOS Terminal</span></h4><div><p>This is the classic zsh/bash trap. In Zsh <code>$arr[1]</code> is the <b>first</b> element and negative indexes count from the end.</p></div><pre class="code">arr=(red green blue)
+echo $arr[1]
+echo $arr[-1]
+echo $#arr
+print -l $arr
+echo $SHELL</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;arr=(red green blue)&quot;, &quot;echo $arr[1]&quot;, &quot;echo $arr[-1]&quot;, &quot;echo $#arr&quot;, &quot;print -l $arr&quot;, &quot;echo $SHELL&quot;], &quot;note&quot;: &quot;Zsh arrays start at 1&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>macOS sed needs an empty backup suffix <span class="badge b-zsh">macOS Terminal</span></h4><div><p>macOS ships BSD <code>sed</code>. <code>sed -i</code> on its own fails (it wants a backup suffix); pass an empty one: <code>sed -i ''</code>. Scripts written on Linux often break for exactly this reason.</p></div><pre class="code">echo hello &gt; t.txt
+sed -i &#x27;s/hello/bye/&#x27; t.txt
+sed -i &#x27;&#x27; &#x27;s/hello/bye/&#x27; t.txt
+cat t.txt</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;echo hello &gt; t.txt&quot;, &quot;sed -i &#x27;s/hello/bye/&#x27; t.txt&quot;, &quot;sed -i &#x27;&#x27; &#x27;s/hello/bye/&#x27; t.txt&quot;, &quot;cat t.txt&quot;], &quot;note&quot;: &quot;macOS sed needs an empty backup suffix&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>Mac-only commands <span class="badge b-zsh">macOS Terminal</span></h4><div><p>macOS has its own helpers: <code>pbcopy</code>/<code>pbpaste</code> (clipboard), <code>open</code> (open with the default app), <code>sw_vers</code> (OS version), <code>brew</code> (Homebrew package manager - simulated).</p></div><pre class="code">sw_vers
+echo &quot;copied text&quot; | pbcopy
+pbpaste
+uname -s
+brew --version</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;sw_vers&quot;, &quot;echo \&quot;copied text\&quot; | pbcopy&quot;, &quot;pbpaste&quot;, &quot;uname -s&quot;, &quot;brew --version&quot;], &quot;note&quot;: &quot;Mac-only commands&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>No match is an error in zsh <span class="badge b-zsh">macOS Terminal</span></h4><div><p>Bash passes an unmatched pattern through unchanged; Zsh stops with an error. Quote it (<code>"*.nothing"</code>) if you mean the literal text.</p></div><pre class="code">ls *.nothing
+echo &quot;*.nothing&quot;
+echo *.nothing; echo &quot;status: $?&quot;</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;ls *.nothing&quot;, &quot;echo \&quot;*.nothing\&quot;&quot;, &quot;echo *.nothing; echo \&quot;status: $?\&quot;&quot;], &quot;note&quot;: &quot;No match is an error in zsh&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="zsh"><h4>Same script, two shells <span class="badge b-zsh">macOS Terminal</span></h4><div><p>Most Bash scripts run unchanged in Zsh. Run it here, then press <b>Bash</b> in the top bar and compare: the two machines have different disks, so create the file there too.</p></div><pre class="code">cat hello.sh
+./hello.sh Mac
+echo &quot;I am running in $0&quot;
+ls -l hello.sh</pre><button class="try" data-p="{&quot;shell&quot;: &quot;zsh&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;cat hello.sh&quot;, &quot;./hello.sh Mac&quot;, &quot;echo \&quot;I am running in $0\&quot;&quot;, &quot;ls -l hello.sh&quot;], &quot;note&quot;: &quot;Same script, two shells&quot;}">&#9654; Try it in the playground</button></div>
+<table><tr><th>Topic</th><th>Bash</th><th>Zsh</th></tr>
+<tr><td>Array index</td><td>0-based, <code>${a[0]}</code></td><td>1-based, <code>$a[1]</code></td></tr>
+<tr><td>Unmatched glob</td><td>stays literal</td><td>error: no matches found</td></tr>
+<tr><td>Prompt</td><td><code>user@host:~$</code></td><td><code>user@host ~ %</code></td></tr>
+<tr><td><code>sed -i</code></td><td>GNU: <code>sed -i s/a/b/ f</code></td><td>BSD: <code>sed -i '' s/a/b/ f</code></td></tr>
+<tr><td>Print list</td><td><code>printf '%s\n' "${a[@]}"</code></td><td><code>print -l $a</code></td></tr>
+<tr><td>Open file</td><td>-</td><td><code>open file</code></td></tr></table>
+</section><section id="cmd"><h2>10. CMD (Windows Command Prompt)</h2><p>CMD is the original Windows shell. Its language is quirky but the files (<code>.bat</code>) are everywhere. The CMD and PowerShell tabs share one Windows disk.</p><div class="lesson" data-sh="cmd"><h4>Look around <span class="badge b-cmd">CMD</span></h4><div><p><code>dir</code> lists files (<code>/b</code> bare names, <code>/s</code> include subfolders, <code>/w</code> wide, <code>/a:d</code> only folders). <code>cd</code> alone prints the current folder; <code>cd ..</code> goes up; <code>cd \</code> goes to the drive root. <code>cd /d D:\</code> would change drive.</p></div><pre class="code">dir
+cd projects
+cd
+cd ..
+dir /b
+cd \
+cd Users\user</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;dir&quot;, &quot;cd projects&quot;, &quot;cd&quot;, &quot;cd ..&quot;, &quot;dir /b&quot;, &quot;cd \\&quot;, &quot;cd Users\\user&quot;], &quot;note&quot;: &quot;Look around&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Create, copy, rename, delete <span class="badge b-cmd">CMD</span></h4><div><p>Folders: <code>mkdir</code>/<code>md</code>, <code>rmdir</code>/<code>rd</code> (<code>/s /q</code> removes a non-empty folder without asking). Files: <code>copy</code>, <code>ren</code>, <code>move</code>, <code>del</code>. <code>echo text &gt; file</code> writes a file and <code>type</code> shows it. Note: no space is needed before <code>&gt;</code>, and <code>echo first &gt; a.txt</code> puts a trailing space in the file.</p></div><pre class="code">mkdir lab-c2
+cd lab-c2
+echo first&gt; a.txt
+echo second&gt;&gt; a.txt
+type a.txt
+copy a.txt b.txt
+ren b.txt c.txt
+dir /b
+del c.txt
+dir /b
+cd ..
+rmdir /s /q lab-c2
+dir /b</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-c2&quot;, &quot;cd lab-c2&quot;, &quot;echo first&gt; a.txt&quot;, &quot;echo second&gt;&gt; a.txt&quot;, &quot;type a.txt&quot;, &quot;copy a.txt b.txt&quot;, &quot;ren b.txt c.txt&quot;, &quot;dir /b&quot;, &quot;del c.txt&quot;, &quot;dir /b&quot;, &quot;cd ..&quot;, &quot;rmdir /s /q lab-c2&quot;, &quot;dir /b&quot;], &quot;note&quot;: &quot;Create, copy, rename, delete&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Variables and arithmetic <span class="badge b-cmd">CMD</span></h4><div><p><code>set NAME=value</code> (no spaces around <code>=</code>), read it with <code>%NAME%</code>. <code>set /a</code> does integer maths. Variables are <b>text</b> unless you use <code>/a</code>. <code>set N</code> lists every variable starting with N.</p></div><pre class="code">set NAME=Ann
+echo Hello %NAME%
+set /a X=6*7
+echo %X%
+set /a X+=1
+echo %X%
+set N
+echo %USERPROFILE%
+echo %CD%
+echo %DATE% %TIME%</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;set NAME=Ann&quot;, &quot;echo Hello %NAME%&quot;, &quot;set /a X=6*7&quot;, &quot;echo %X%&quot;, &quot;set /a X+=1&quot;, &quot;echo %X%&quot;, &quot;set N&quot;, &quot;echo %USERPROFILE%&quot;, &quot;echo %CD%&quot;, &quot;echo %DATE% %TIME%&quot;], &quot;note&quot;: &quot;Variables and arithmetic&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Pipes, find, findstr, sort <span class="badge b-cmd">CMD</span></h4><div><p>CMD pipes pass text lines. <code>find "text"</code> is simple; <code>findstr</code> adds regular expressions and options (<code>/i</code> ignore case, <code>/n</code> line numbers, <code>/r</code> regex, <code>/v</code> invert).</p></div><pre class="code">mkdir lab-c4
+cd lab-c4
+echo apple&gt; f.txt
+echo banana&gt;&gt; f.txt
+echo cherry&gt;&gt; f.txt
+type f.txt | find &quot;an&quot;
+type f.txt | sort /r
+findstr /n /i &quot;A&quot; f.txt
+findstr /r &quot;^b&quot; f.txt
+type f.txt | find /c /v &quot;&quot;</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-c4&quot;, &quot;cd lab-c4&quot;, &quot;echo apple&gt; f.txt&quot;, &quot;echo banana&gt;&gt; f.txt&quot;, &quot;echo cherry&gt;&gt; f.txt&quot;, &quot;type f.txt | find \&quot;an\&quot;&quot;, &quot;type f.txt | sort /r&quot;, &quot;findstr /n /i \&quot;A\&quot; f.txt&quot;, &quot;findstr /r \&quot;^b\&quot; f.txt&quot;, &quot;type f.txt | find /c /v \&quot;\&quot;&quot;], &quot;note&quot;: &quot;Pipes, find, findstr, sort&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Your first batch file <span class="badge b-cmd">CMD</span></h4><div><p>A <code>.bat</code> file is a list of CMD commands. <code>@echo off</code> hides the commands themselves. <code>%1 %2 ...</code> are arguments, <code>%~dp0</code> is the folder of the script, <code>exit /b N</code> ends the script with a code. Edit it in Code mode with <code>notepad greet.bat</code>.</p></div><div class="fname">greet.bat</div><pre class="code file">@echo off
+if &quot;%1&quot;==&quot;&quot; (
+  echo Usage: greet NAME
+  exit /b 1
+)
+echo Hello, %1!
+echo This script lives in %~dp0
+</pre><pre class="code">type greet.bat
+greet.bat
+echo exit code: %ERRORLEVEL%
+greet.bat Ann
+echo exit code: %ERRORLEVEL%</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {&quot;greet.bat&quot;: &quot;@echo off\r\nif \&quot;%1\&quot;==\&quot;\&quot; (\r\n  echo Usage: greet NAME\r\n  exit /b 1\r\n)\r\necho Hello, %1!\r\necho This script lives in %~dp0\r\n&quot;}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;type greet.bat&quot;, &quot;greet.bat&quot;, &quot;echo exit code: %ERRORLEVEL%&quot;, &quot;greet.bat Ann&quot;, &quot;echo exit code: %ERRORLEVEL%&quot;], &quot;note&quot;: &quot;Your first batch file&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Loops: for /l, for, for /f <span class="badge b-cmd">CMD</span></h4><div><p>In a batch file loop variables are written <code>%%i</code>; typed at the prompt they are <code>%i</code>. <code>for /l</code> counts, plain <code>for</code> walks files, <code>for /f</code> splits text into tokens.</p></div><div class="fname">loops.bat</div><pre class="code file">@echo off
+echo --- counting
+for /l %%i in (1,1,3) do echo i=%%i
+echo --- files
+for %%f in (*.bat) do echo found %%f
+echo --- tokens
+for /f &quot;tokens=1,2 delims=,&quot; %%a in (&quot;red,green&quot;) do echo first=%%a second=%%b
+</pre><pre class="code">type loops.bat
+loops.bat</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {&quot;loops.bat&quot;: &quot;@echo off\r\necho --- counting\r\nfor /l %%i in (1,1,3) do echo i=%%i\r\necho --- files\r\nfor %%f in (*.bat) do echo found %%f\r\necho --- tokens\r\nfor /f \&quot;tokens=1,2 delims=,\&quot; %%a in (\&quot;red,green\&quot;) do echo first=%%a second=%%b\r\n&quot;}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;type loops.bat&quot;, &quot;loops.bat&quot;], &quot;note&quot;: &quot;Loops: for /l, for, for /f&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Labels, goto and call <span class="badge b-cmd">CMD</span></h4><div><p><code>goto :label</code> jumps; <code>call :label</code> runs a "subroutine" and comes back when it reaches <code>goto :eof</code>. Without <code>call</code>, running another <code>.bat</code> from a batch file never returns to the caller.</p></div><div class="fname">menu.bat</div><pre class="code file">@echo off
+set N=%1
+if &quot;%N%&quot;==&quot;&quot; set N=3
+call :square %N%
+echo back in main, result is %RESULT%
+goto :done
+
+:square
+set /a RESULT=%1*%1
+echo square of %1 is %RESULT%
+goto :eof
+
+:done
+echo finished
+</pre><pre class="code">type menu.bat
+menu.bat 5</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {&quot;menu.bat&quot;: &quot;@echo off\r\nset N=%1\r\nif \&quot;%N%\&quot;==\&quot;\&quot; set N=3\r\ncall :square %N%\r\necho back in main, result is %RESULT%\r\ngoto :done\r\n\r\n:square\r\nset /a RESULT=%1*%1\r\necho square of %1 is %RESULT%\r\ngoto :eof\r\n\r\n:done\r\necho finished\r\n&quot;}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;type menu.bat&quot;, &quot;menu.bat 5&quot;], &quot;note&quot;: &quot;Labels, goto and call&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Delayed expansion: why %var% is not enough inside loops <span class="badge b-cmd">CMD</span></h4><div><p>CMD expands <code>%var%</code> when it <b>reads</b> a line or a whole <code>( ... )</code> block, not when it runs it. Inside a loop the value would never change. <code>setlocal enabledelayedexpansion</code> lets you use <code>!var!</code>, which is expanded at run time.</p></div><div class="fname">total.bat</div><pre class="code file">@echo off
+setlocal enabledelayedexpansion
+set TOTAL=0
+for /l %%i in (1,1,5) do (
+  set /a TOTAL+=%%i
+  echo running total: !TOTAL!
+)
+echo final: %TOTAL%
+endlocal
+</pre><pre class="code">type total.bat
+total.bat</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {&quot;total.bat&quot;: &quot;@echo off\r\nsetlocal enabledelayedexpansion\r\nset TOTAL=0\r\nfor /l %%i in (1,1,5) do (\r\n  set /a TOTAL+=%%i\r\n  echo running total: !TOTAL!\r\n)\r\necho final: %TOTAL%\r\nendlocal\r\n&quot;}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;type total.bat&quot;, &quot;total.bat&quot;], &quot;note&quot;: &quot;Delayed expansion: why %var% is not enough inside loops&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Conditions, &amp;&amp; and || <span class="badge b-cmd">CMD</span></h4><div><p><code>if exist</code>, <code>if "%A%"=="x"</code>, <code>if errorlevel N</code> (true when the code is <b>N or higher</b>), <code>if /i</code> ignores case, <code>if defined VAR</code>. <code>&amp;&amp;</code>, <code>||</code> and <code>&amp;</code> chain commands.</p></div><pre class="code">mkdir lab-c9
+cd lab-c9
+echo hi&gt; a.txt
+if exist a.txt (echo a.txt found) else (echo missing)
+if not exist b.txt echo b.txt is missing
+set A=Yes
+if /i &quot;%A%&quot;==&quot;yes&quot; echo case-insensitive match
+dir nothing-here &amp;&amp; echo ok || echo it failed
+mkdir x1 &amp; echo this always runs</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-c9&quot;, &quot;cd lab-c9&quot;, &quot;echo hi&gt; a.txt&quot;, &quot;if exist a.txt (echo a.txt found) else (echo missing)&quot;, &quot;if not exist b.txt echo b.txt is missing&quot;, &quot;set A=Yes&quot;, &quot;if /i \&quot;%A%\&quot;==\&quot;yes\&quot; echo case-insensitive match&quot;, &quot;dir nothing-here &amp;&amp; echo ok || echo it failed&quot;, &quot;mkdir x1 &amp; echo this always runs&quot;], &quot;note&quot;: &quot;Conditions, &amp;&amp; and ||&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Ask the user: set /p <span class="badge b-cmd">CMD</span></h4><div><p><code>set /p VAR=prompt</code> waits for a line of input. Press <b>Enter</b> with nothing typed and <code>VAR</code> keeps its old value.</p></div><pre class="code">set /p WHO=Your name: 
+echo Nice to meet you, %WHO%</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;set /p WHO=Your name: &quot;, &quot;echo Nice to meet you, %WHO%&quot;], &quot;note&quot;: &quot;Ask the user: set /p&quot;}" data-inter="1">&#9654; Try it in the playground</button></div>
+<h3>Commands in the CMD tab</h3>
+<p><code>dir cd md rd copy xcopy move ren del type more find findstr sort tree attrib echo set path where title color cls date time ver vol hostname whoami tasklist ipconfig help call goto if for shift setlocal exit pause rem start notepad code git powershell cmd /c</code>. Network tools (<code>ping</code>, <code>curl</code>, ...) print a "no network" message. <code>help</code> lists commands; <code>help dir</code> explains one.</p>
+</section><section id="ps"><h2>11. PowerShell</h2><p>PowerShell is Windows' modern shell. It works with <b>objects</b>, so there is far less text-parsing than in Bash or CMD. Everything below runs in the PowerShell tab (the same Windows disk as CMD).</p><div class="lesson" data-sh="ps"><h4>Look around: cmdlets and aliases <span class="badge b-ps">PowerShell</span></h4><div><p>PowerShell commands are <b>cmdlets</b> named <code>Verb-Noun</code>. Familiar names such as <code>ls</code>, <code>cd</code>, <code>cat</code>, <code>pwd</code> are <b>aliases</b> for them. Output is a table of <i>objects</i>, not text.</p></div><pre class="code">Get-Location
+Get-ChildItem
+ls
+Set-Location projects
+Get-Location
+Set-Location ..
+Get-Alias ls
+Get-Command *-Content</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;Get-Location&quot;, &quot;Get-ChildItem&quot;, &quot;ls&quot;, &quot;Set-Location projects&quot;, &quot;Get-Location&quot;, &quot;Set-Location ..&quot;, &quot;Get-Alias ls&quot;, &quot;Get-Command *-Content&quot;], &quot;note&quot;: &quot;Look around: cmdlets and aliases&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Create, copy, rename, delete <span class="badge b-ps">PowerShell</span></h4><div><p>The cmdlets: <code>New-Item</code>, <code>Set-Content</code> (overwrite), <code>Add-Content</code> (append), <code>Get-Content</code>, <code>Copy-Item</code>, <code>Rename-Item</code>, <code>Move-Item</code>, <code>Remove-Item</code> (<code>-Recurse</code> for folders).</p></div><pre class="code">New-Item -ItemType Directory -Name lab-p2
+Set-Location lab-p2
+Set-Content a.txt &quot;first&quot;
+Add-Content a.txt &quot;second&quot;
+Get-Content a.txt
+Copy-Item a.txt b.txt
+Rename-Item b.txt c.txt
+Get-ChildItem
+Remove-Item c.txt
+Get-ChildItem -Name</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;New-Item -ItemType Directory -Name lab-p2&quot;, &quot;Set-Location lab-p2&quot;, &quot;Set-Content a.txt \&quot;first\&quot;&quot;, &quot;Add-Content a.txt \&quot;second\&quot;&quot;, &quot;Get-Content a.txt&quot;, &quot;Copy-Item a.txt b.txt&quot;, &quot;Rename-Item b.txt c.txt&quot;, &quot;Get-ChildItem&quot;, &quot;Remove-Item c.txt&quot;, &quot;Get-ChildItem -Name&quot;], &quot;note&quot;: &quot;Create, copy, rename, delete&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>The object pipeline <span class="badge b-ps">PowerShell</span></h4><div><p>The big idea: commands pass <b>objects with properties</b>, so you filter and sort by name (<code>$_.Length</code>), not by guessing text columns. <code>$_</code> is "the current item". <code>Where-Object</code> filters, <code>Select-Object</code> picks properties, <code>Sort-Object</code> sorts, <code>Measure-Object</code> sums and averages.</p></div><pre class="code">Get-ChildItem | Where-Object { $_.Length -gt 50 } | Select-Object Name, Length
+Get-ChildItem | Sort-Object Length -Descending | Select-Object -First 3
+Get-ChildItem -File | Measure-Object Length -Sum
+Get-ChildItem | ForEach-Object { $_.Name.ToUpper() }
+(Get-ChildItem).Count
+Get-ChildItem | Get-Member</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;Get-ChildItem | Where-Object { $_.Length -gt 50 } | Select-Object Name, Length&quot;, &quot;Get-ChildItem | Sort-Object Length -Descending | Select-Object -First 3&quot;, &quot;Get-ChildItem -File | Measure-Object Length -Sum&quot;, &quot;Get-ChildItem | ForEach-Object { $_.Name.ToUpper() }&quot;, &quot;(Get-ChildItem).Count&quot;, &quot;Get-ChildItem | Get-Member&quot;], &quot;note&quot;: &quot;The object pipeline&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Variables and types <span class="badge b-ps">PowerShell</span></h4><div><p>Variables start with <code>$</code>. Values have types: use <code>.GetType().Name</code> to check and <code>[int]</code>, <code>[string]</code>, <code>[datetime]</code> to convert. Double-quoted strings expand <code>$var</code> and <code>$(expression)</code>.</p></div><pre class="code">$name = &quot;Ann&quot;
+&quot;Hello $name, 2+2 is $(2+2)&quot;
+&#x27;Hello $name&#x27;
+$n = 42
+$n.GetType().Name
+[int]&quot;7&quot; + 3
+&quot;7&quot; + 3
+$arr = 1,2,3
+$arr.Count
+$h = @{a=1; b=2}
+$h.a
+$h[&quot;b&quot;]
+$env:USERNAME
+$PSVersionTable.PSVersion</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;$name = \&quot;Ann\&quot;&quot;, &quot;\&quot;Hello $name, 2+2 is $(2+2)\&quot;&quot;, &quot;&#x27;Hello $name&#x27;&quot;, &quot;$n = 42&quot;, &quot;$n.GetType().Name&quot;, &quot;[int]\&quot;7\&quot; + 3&quot;, &quot;\&quot;7\&quot; + 3&quot;, &quot;$arr = 1,2,3&quot;, &quot;$arr.Count&quot;, &quot;$h = @{a=1; b=2}&quot;, &quot;$h.a&quot;, &quot;$h[\&quot;b\&quot;]&quot;, &quot;$env:USERNAME&quot;, &quot;$PSVersionTable.PSVersion&quot;], &quot;note&quot;: &quot;Variables and types&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Strings and operators <span class="badge b-ps">PowerShell</span></h4><div><p>PowerShell comparison operators are words: <code>-eq -ne -gt -lt -ge -le -like -match -contains -in -and -or -not</code>. They are <b>case-insensitive</b> by default (<code>-ceq</code> for case-sensitive). <code>-f</code> formats, <code>-split</code> and <code>-join</code> convert between strings and arrays, <code>-replace</code> uses regular expressions.</p></div><pre class="code">&quot;hello&quot;.ToUpper()
+&quot;a,b,c&quot; -split &quot;,&quot;
+(1,2,3) -join &quot;-&quot;
+&quot;x&quot; * 3
+&quot;{0:N2} and {1}&quot; -f 3.14159, &quot;text&quot;
+&quot;abc&quot; -replace &quot;b&quot;,&quot;X&quot;
+&quot;Hello&quot; -like &quot;H*&quot;
+&quot;abc123&quot; -match &quot;\d+&quot;; $Matches[0]
+5 -gt 3
+1,2,3 -contains 2
+10 / 4
+[math]::Round(10/4)
+[math]::Sqrt(144)</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;\&quot;hello\&quot;.ToUpper()&quot;, &quot;\&quot;a,b,c\&quot; -split \&quot;,\&quot;&quot;, &quot;(1,2,3) -join \&quot;-\&quot;&quot;, &quot;\&quot;x\&quot; * 3&quot;, &quot;\&quot;{0:N2} and {1}\&quot; -f 3.14159, \&quot;text\&quot;&quot;, &quot;\&quot;abc\&quot; -replace \&quot;b\&quot;,\&quot;X\&quot;&quot;, &quot;\&quot;Hello\&quot; -like \&quot;H*\&quot;&quot;, &quot;\&quot;abc123\&quot; -match \&quot;\\d+\&quot;; $Matches[0]&quot;, &quot;5 -gt 3&quot;, &quot;1,2,3 -contains 2&quot;, &quot;10 / 4&quot;, &quot;[math]::Round(10/4)&quot;, &quot;[math]::Sqrt(144)&quot;], &quot;note&quot;: &quot;Strings and operators&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Control flow <span class="badge b-ps">PowerShell</span></h4><div><p>The usual: <code>if/elseif/else</code>, <code>foreach</code>, <code>for</code>, <code>while</code>, <code>switch</code>. Conditions go in <code>( )</code>, bodies in <code>{ }</code>.</p></div><pre class="code">$x = 7
+if ($x -gt 5) { &quot;big&quot; } else { &quot;small&quot; }
+foreach ($i in 1..3) { &quot;item $i&quot; }
+for ($i = 0; $i -lt 3; $i++) { &quot;i=$i&quot; }
+$n = 0; while ($n -lt 3) { $n++ }; $n
+switch ($x) { 7 { &quot;seven&quot; } default { &quot;other&quot; } }
+1..10 | Where-Object { $_ % 2 -eq 0 }</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;$x = 7&quot;, &quot;if ($x -gt 5) { \&quot;big\&quot; } else { \&quot;small\&quot; }&quot;, &quot;foreach ($i in 1..3) { \&quot;item $i\&quot; }&quot;, &quot;for ($i = 0; $i -lt 3; $i++) { \&quot;i=$i\&quot; }&quot;, &quot;$n = 0; while ($n -lt 3) { $n++ }; $n&quot;, &quot;switch ($x) { 7 { \&quot;seven\&quot; } default { \&quot;other\&quot; } }&quot;, &quot;1..10 | Where-Object { $_ % 2 -eq 0 }&quot;], &quot;note&quot;: &quot;Control flow&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Functions <span class="badge b-ps">PowerShell</span></h4><div><p>Define with <code>function Name { param(...) ... }</code>. Whatever a function leaves in the output (<b>not</b> just <code>return</code>) is its result. Parameters can have types and defaults and be passed by name or position.</p></div><pre class="code">function Get-Square($n) { $n * $n }
+Get-Square 7
+function Say-Hi { param([string]$Name = &quot;World&quot;, [int]$Times = 1) 1..$Times | ForEach-Object { &quot;Hi, $Name&quot; } }
+Say-Hi
+Say-Hi -Name Ann -Times 2
+Say-Hi Bob</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;function Get-Square($n) { $n * $n }&quot;, &quot;Get-Square 7&quot;, &quot;function Say-Hi { param([string]$Name = \&quot;World\&quot;, [int]$Times = 1) 1..$Times | ForEach-Object { \&quot;Hi, $Name\&quot; } }&quot;, &quot;Say-Hi&quot;, &quot;Say-Hi -Name Ann -Times 2&quot;, &quot;Say-Hi Bob&quot;], &quot;note&quot;: &quot;Functions&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Errors and try/catch <span class="badge b-ps">PowerShell</span></h4><div><p>Most cmdlet errors are <b>non-terminating</b>: PowerShell prints them and keeps going, and <code>catch</code> does <b>not</b> see them. Add <code>-ErrorAction Stop</code> (or set <code>$ErrorActionPreference = "Stop"</code>) to turn them into catchable errors. <code>throw</code> always stops.</p></div><pre class="code">Get-Content nope.txt
+Get-Content nope.txt -ErrorAction SilentlyContinue
+try { Get-Content nope.txt } catch { &quot;not caught&quot; }
+try { Get-Content nope.txt -ErrorAction Stop } catch { &quot;caught: &quot; + $_.Exception.Message }
+try { throw &quot;custom failure&quot; } catch { &quot;caught: $_&quot; } finally { &quot;cleanup&quot; }
+$?</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;Get-Content nope.txt&quot;, &quot;Get-Content nope.txt -ErrorAction SilentlyContinue&quot;, &quot;try { Get-Content nope.txt } catch { \&quot;not caught\&quot; }&quot;, &quot;try { Get-Content nope.txt -ErrorAction Stop } catch { \&quot;caught: \&quot; + $_.Exception.Message }&quot;, &quot;try { throw \&quot;custom failure\&quot; } catch { \&quot;caught: $_\&quot; } finally { \&quot;cleanup\&quot; }&quot;, &quot;$?&quot;], &quot;note&quot;: &quot;Errors and try/catch&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Scripts and the execution policy <span class="badge b-ps">PowerShell</span></h4><div><p>Windows PowerShell refuses to run <code>.ps1</code> files by default (policy <b>Restricted</b>). Typing the commands yourself is always allowed; only <i>script files</i> are blocked. <code>Set-ExecutionPolicy RemoteSigned</code> allows local scripts. Run a script in the current folder with <code>.\name.ps1</code> (the <code>.\</code> is required).</p></div><div class="fname">greet.ps1</div><pre class="code file">param(
+  [string]$Name = &quot;World&quot;,
+  [int]$Times = 1
+)
+
+for ($i = 1; $i -le $Times; $i++) {
+  Write-Host &quot;Hello, $Name! ($i)&quot; -ForegroundColor Green
+}
+</pre><pre class="code">Get-Content greet.ps1
+.\greet.ps1
+Get-ExecutionPolicy
+Set-ExecutionPolicy RemoteSigned
+Get-ExecutionPolicy
+.\greet.ps1
+.\greet.ps1 -Name Ann -Times 2</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {&quot;greet.ps1&quot;: &quot;param(\n  [string]$Name = \&quot;World\&quot;,\n  [int]$Times = 1\n)\n\nfor ($i = 1; $i -le $Times; $i++) {\n  Write-Host \&quot;Hello, $Name! ($i)\&quot; -ForegroundColor Green\n}\n&quot;}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;Get-Content greet.ps1&quot;, &quot;.\\greet.ps1&quot;, &quot;Get-ExecutionPolicy&quot;, &quot;Set-ExecutionPolicy RemoteSigned&quot;, &quot;Get-ExecutionPolicy&quot;, &quot;.\\greet.ps1&quot;, &quot;.\\greet.ps1 -Name Ann -Times 2&quot;], &quot;note&quot;: &quot;Scripts and the execution policy&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>JSON and CSV <span class="badge b-ps">PowerShell</span></h4><div><p>Objects convert to and from data formats. <code>ConvertTo-Json</code>, <code>ConvertFrom-Json</code>, <code>Export-Csv</code>, <code>Import-Csv</code>.</p></div><pre class="code">$o = [pscustomobject]@{Name=&quot;Ann&quot;; Age=30}
+$o
+$o | ConvertTo-Json
+$o | Export-Csv p.csv -NoTypeInformation
+Get-Content p.csv
+Import-Csv p.csv
+$j = &#x27;{&quot;city&quot;:&quot;Pune&quot;,&quot;tags&quot;:[&quot;a&quot;,&quot;b&quot;]}&#x27; | ConvertFrom-Json
+$j.city
+$j.tags.Count</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;$o = [pscustomobject]@{Name=\&quot;Ann\&quot;; Age=30}&quot;, &quot;$o&quot;, &quot;$o | ConvertTo-Json&quot;, &quot;$o | Export-Csv p.csv -NoTypeInformation&quot;, &quot;Get-Content p.csv&quot;, &quot;Import-Csv p.csv&quot;, &quot;$j = &#x27;{\&quot;city\&quot;:\&quot;Pune\&quot;,\&quot;tags\&quot;:[\&quot;a\&quot;,\&quot;b\&quot;]}&#x27; | ConvertFrom-Json&quot;, &quot;$j.city&quot;, &quot;$j.tags.Count&quot;], &quot;note&quot;: &quot;JSON and CSV&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Searching text and writing files <span class="badge b-ps">PowerShell</span></h4><div><p><code>Select-String</code> is PowerShell's grep. <code>Out-File</code> and <code>&gt;</code> write formatted output to a file, <code>Set-Content</code> writes plain strings.</p></div><pre class="code">&quot;alpha&quot;,&quot;beta&quot;,&quot;alpha2&quot; | Set-Content w.txt
+Select-String alpha w.txt
+Select-String -Path w.txt -Pattern &quot;^b&quot;
+Get-Content w.txt | Where-Object { $_ -like &quot;a*&quot; }
+Get-ChildItem | Out-File listing.txt
+Get-Content listing.txt | Select-Object -First 5</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;\&quot;alpha\&quot;,\&quot;beta\&quot;,\&quot;alpha2\&quot; | Set-Content w.txt&quot;, &quot;Select-String alpha w.txt&quot;, &quot;Select-String -Path w.txt -Pattern \&quot;^b\&quot;&quot;, &quot;Get-Content w.txt | Where-Object { $_ -like \&quot;a*\&quot; }&quot;, &quot;Get-ChildItem | Out-File listing.txt&quot;, &quot;Get-Content listing.txt | Select-Object -First 5&quot;], &quot;note&quot;: &quot;Searching text and writing files&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Help system <span class="badge b-ps">PowerShell</span></h4><div><p>Learn the shell from inside the shell: <code>Get-Command</code> finds commands, <code>Get-Help</code> explains them, <code>Get-Member</code> lists what an object can do, <code>Get-Alias</code> decodes nicknames.</p></div><pre class="code">Get-Help Get-ChildItem
+Get-Command *-Item
+Get-Alias gci
+Get-Alias -Name sort
+&quot;text&quot; | Get-Member</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;Get-Help Get-ChildItem&quot;, &quot;Get-Command *-Item&quot;, &quot;Get-Alias gci&quot;, &quot;Get-Alias -Name sort&quot;, &quot;\&quot;text\&quot; | Get-Member&quot;], &quot;note&quot;: &quot;Help system&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Dates, hashtables and calculated properties <span class="badge b-ps">PowerShell</span></h4><div><p>Format dates with <code>-Format</code> patterns (<code>yyyy MM dd HH mm ss</code>). Loop over a hashtable with its <code>.Keys</code>. <code>Select-Object</code> can compute new columns with <code>@{Name=...; Expression={...}}</code>.</p></div><pre class="code">Get-Date -Format &quot;yyyy-MM-dd HH:mm&quot;
+(Get-Date).AddDays(10).DayOfWeek
+$h = @{apple=3; pear=5}
+foreach ($k in $h.Keys) { &quot;$k = $($h[$k])&quot; }
+Get-ChildItem -File | Select-Object Name, @{Name=&quot;KB&quot;; Expression={[math]::Round($_.Length/1KB, 2)}}</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;Get-Date -Format \&quot;yyyy-MM-dd HH:mm\&quot;&quot;, &quot;(Get-Date).AddDays(10).DayOfWeek&quot;, &quot;$h = @{apple=3; pear=5}&quot;, &quot;foreach ($k in $h.Keys) { \&quot;$k = $($h[$k])\&quot; }&quot;, &quot;Get-ChildItem -File | Select-Object Name, @{Name=\&quot;KB\&quot;; Expression={[math]::Round($_.Length/1KB, 2)}}&quot;], &quot;note&quot;: &quot;Dates, hashtables and calculated properties&quot;}">&#9654; Try it in the playground</button></div>
+<h3>What PowerShell accepts that looks different</h3>
+<ul><li><code>ls -la</code> fails: PowerShell parameters are <code>-Force</code>, <code>-Recurse</code>, <code>-Name</code> (and unique abbreviations of them), not Unix flags.</li>
+<li><code>cd..</code> (no space) works in CMD but not in PowerShell.</li>
+<li>Call native programs with <code>git status</code> directly; use <code>&amp;</code> to run a command held in a string: <code>&amp; "C:\path with spaces\prog.exe"</code>.</li>
+<li>Programs from CMD that still work: <code>git, ipconfig, whoami, hostname, findstr, tree, attrib, xcopy, tasklist, notepad, code</code> (and <code>cmd /c "dir"</code>).</li></ul>
+</section><section id="git"><h2>12. Git in every shell</h2><p>Git runs in every shell tab, on each tab's own disk. It is a faithful subset: <code>init clone config add commit status log diff show branch switch checkout merge reset restore rm mv tag stash revert remote ls-files rev-parse</code> and <code>.gitignore</code>. <b>push / pull / fetch</b> need a network, so they explain that instead of failing silently. <code>git clone</code> works with a <i>local folder</i> as the source.</p><div class="lesson" data-sh="bash"><h4>One-time setup <span class="badge b-bash">Bash</span></h4><div><p>Git stamps every commit with your name and e-mail. <code>--global</code> stores it in <code>~/.gitconfig</code> (open it in Code mode to see it).</p></div><pre class="code">git config --global user.name &quot;Ann Learner&quot;
+git config --global user.email ann@example.com
+git config --list
+cat ~/.gitconfig</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;git config --global user.name \&quot;Ann Learner\&quot;&quot;, &quot;git config --global user.email ann@example.com&quot;, &quot;git config --list&quot;, &quot;cat ~/.gitconfig&quot;], &quot;note&quot;: &quot;One-time setup&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Your first repository <span class="badge b-bash">Bash</span></h4><div><p>The three places: <b>working folder</b> (your files) &rarr; <b>staging area</b> (<code>git add</code> picks what goes in the next snapshot) &rarr; <b>repository</b> (<code>git commit</code> saves the snapshot). <code>git status</code> tells you where every file is; <code>git log</code> lists snapshots.</p></div><pre class="code">mkdir lab-g2 &amp;&amp; cd lab-g2
+git init
+echo &quot;# My project&quot; &gt; README.md
+git status
+git add README.md
+git status
+git commit -m &quot;Add README&quot;
+git log --oneline
+git status</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g2 &amp;&amp; cd lab-g2&quot;, &quot;git init&quot;, &quot;echo \&quot;# My project\&quot; &gt; README.md&quot;, &quot;git status&quot;, &quot;git add README.md&quot;, &quot;git status&quot;, &quot;git commit -m \&quot;Add README\&quot;&quot;, &quot;git log --oneline&quot;, &quot;git status&quot;], &quot;note&quot;: &quot;Your first repository&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Changing things, seeing differences <span class="badge b-bash">Bash</span></h4><div><p><code>git diff</code> shows changes that are not staged yet; <code>git diff --staged</code> shows what the next commit will contain. <code>git add -A</code> stages everything; <code>git commit -am "msg"</code> stages tracked files and commits.</p></div><pre class="code">mkdir lab-g3 &amp;&amp; cd lab-g3 &amp;&amp; git init
+printf &quot;one\ntwo\n&quot; &gt; list.txt
+git add list.txt &amp;&amp; git commit -m &quot;start list&quot;
+echo three &gt;&gt; list.txt
+git diff
+git add list.txt
+git diff --staged
+git commit -m &quot;add three&quot;
+git log
+git show HEAD</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g3 &amp;&amp; cd lab-g3 &amp;&amp; git init&quot;, &quot;printf \&quot;one\\ntwo\\n\&quot; &gt; list.txt&quot;, &quot;git add list.txt &amp;&amp; git commit -m \&quot;start list\&quot;&quot;, &quot;echo three &gt;&gt; list.txt&quot;, &quot;git diff&quot;, &quot;git add list.txt&quot;, &quot;git diff --staged&quot;, &quot;git commit -m \&quot;add three\&quot;&quot;, &quot;git log&quot;, &quot;git show HEAD&quot;], &quot;note&quot;: &quot;Changing things, seeing differences&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Branches and merging <span class="badge b-bash">Bash</span></h4><div><p>A branch is a movable label on a line of commits. <code>git switch -c name</code> creates and moves to a new branch, <code>git switch name</code> moves, <code>git merge name</code> brings that branch's work into the current one. If nothing happened on <code>main</code> meanwhile the merge is a simple <b>fast-forward</b>.</p></div><pre class="code">mkdir lab-g4 &amp;&amp; cd lab-g4 &amp;&amp; git init -b main
+echo base &gt; f.txt &amp;&amp; git add f.txt &amp;&amp; git commit -m &quot;base&quot;
+git switch -c feature
+echo feature &gt; g.txt &amp;&amp; git add g.txt &amp;&amp; git commit -m &quot;feature work&quot;
+git branch
+git switch main
+ls
+git merge feature
+ls
+git log --oneline --graph
+git branch -d feature</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g4 &amp;&amp; cd lab-g4 &amp;&amp; git init -b main&quot;, &quot;echo base &gt; f.txt &amp;&amp; git add f.txt &amp;&amp; git commit -m \&quot;base\&quot;&quot;, &quot;git switch -c feature&quot;, &quot;echo feature &gt; g.txt &amp;&amp; git add g.txt &amp;&amp; git commit -m \&quot;feature work\&quot;&quot;, &quot;git branch&quot;, &quot;git switch main&quot;, &quot;ls&quot;, &quot;git merge feature&quot;, &quot;ls&quot;, &quot;git log --oneline --graph&quot;, &quot;git branch -d feature&quot;], &quot;note&quot;: &quot;Branches and merging&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>A merge conflict and how to fix it <span class="badge b-bash">Bash</span></h4><div><p>When both branches changed the same line Git cannot decide, so it writes <b>conflict markers</b> into the file and stops. You edit the file (try <code>nano t.txt</code> in Code mode), remove the markers, <code>git add</code> it and commit. <code>git merge --abort</code> gives up instead.</p></div><pre class="code">mkdir lab-g5 &amp;&amp; cd lab-g5 &amp;&amp; git init -b main
+echo &quot;line one&quot; &gt; t.txt &amp;&amp; git add t.txt &amp;&amp; git commit -m &quot;base&quot;
+git switch -c other
+echo &quot;from other&quot; &gt; t.txt &amp;&amp; git commit -am &quot;other change&quot;
+git switch main
+echo &quot;from main&quot; &gt; t.txt &amp;&amp; git commit -am &quot;main change&quot;
+git merge other
+git status
+cat t.txt
+echo &quot;resolved text&quot; &gt; t.txt
+git add t.txt
+git commit -m &quot;merge other&quot;
+git log --oneline --graph</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g5 &amp;&amp; cd lab-g5 &amp;&amp; git init -b main&quot;, &quot;echo \&quot;line one\&quot; &gt; t.txt &amp;&amp; git add t.txt &amp;&amp; git commit -m \&quot;base\&quot;&quot;, &quot;git switch -c other&quot;, &quot;echo \&quot;from other\&quot; &gt; t.txt &amp;&amp; git commit -am \&quot;other change\&quot;&quot;, &quot;git switch main&quot;, &quot;echo \&quot;from main\&quot; &gt; t.txt &amp;&amp; git commit -am \&quot;main change\&quot;&quot;, &quot;git merge other&quot;, &quot;git status&quot;, &quot;cat t.txt&quot;, &quot;echo \&quot;resolved text\&quot; &gt; t.txt&quot;, &quot;git add t.txt&quot;, &quot;git commit -m \&quot;merge other\&quot;&quot;, &quot;git log --oneline --graph&quot;], &quot;note&quot;: &quot;A merge conflict and how to fix it&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Undoing things <span class="badge b-bash">Bash</span></h4><div><p>Pick the right tool: <code>git restore file</code> throws away unstaged edits; <code>git restore --staged file</code> unstages; <code>git reset --soft HEAD~1</code> un-commits but keeps the changes staged; <code>git reset --hard</code> throws work away (careful!); <code>git revert HEAD</code> makes a <b>new</b> commit that undoes an old one (safe for shared history).</p></div><pre class="code">mkdir lab-g6 &amp;&amp; cd lab-g6 &amp;&amp; git init
+echo v1 &gt; a.txt &amp;&amp; git add a.txt &amp;&amp; git commit -m &quot;v1&quot;
+echo oops &gt; a.txt
+git restore a.txt
+cat a.txt
+echo v2 &gt; a.txt &amp;&amp; git commit -am &quot;v2&quot;
+git revert HEAD --no-edit
+cat a.txt
+git log --oneline
+git reset --hard HEAD~2
+git log --oneline</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g6 &amp;&amp; cd lab-g6 &amp;&amp; git init&quot;, &quot;echo v1 &gt; a.txt &amp;&amp; git add a.txt &amp;&amp; git commit -m \&quot;v1\&quot;&quot;, &quot;echo oops &gt; a.txt&quot;, &quot;git restore a.txt&quot;, &quot;cat a.txt&quot;, &quot;echo v2 &gt; a.txt &amp;&amp; git commit -am \&quot;v2\&quot;&quot;, &quot;git revert HEAD --no-edit&quot;, &quot;cat a.txt&quot;, &quot;git log --oneline&quot;, &quot;git reset --hard HEAD~2&quot;, &quot;git log --oneline&quot;], &quot;note&quot;: &quot;Undoing things&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="bash"><h4>Stash, tags and .gitignore <span class="badge b-bash">Bash</span></h4><div><p><code>git stash</code> shelves uncommitted work so you can switch tasks and <code>git stash pop</code> brings it back. <code>git tag v1.0</code> names a commit. <code>.gitignore</code> lists files Git should never track (build output, secrets).</p></div><pre class="code">mkdir lab-g7 &amp;&amp; cd lab-g7 &amp;&amp; git init
+echo a &gt; a.txt &amp;&amp; git add a.txt &amp;&amp; git commit -m &quot;first&quot;
+echo change &gt;&gt; a.txt
+git stash
+cat a.txt
+git stash pop
+git tag v1.0
+git tag
+echo &quot;*.log&quot; &gt; .gitignore
+echo noise &gt; debug.log
+git status --short</pre><button class="try" data-p="{&quot;shell&quot;: &quot;bash&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g7 &amp;&amp; cd lab-g7 &amp;&amp; git init&quot;, &quot;echo a &gt; a.txt &amp;&amp; git add a.txt &amp;&amp; git commit -m \&quot;first\&quot;&quot;, &quot;echo change &gt;&gt; a.txt&quot;, &quot;git stash&quot;, &quot;cat a.txt&quot;, &quot;git stash pop&quot;, &quot;git tag v1.0&quot;, &quot;git tag&quot;, &quot;echo \&quot;*.log\&quot; &gt; .gitignore&quot;, &quot;echo noise &gt; debug.log&quot;, &quot;git status --short&quot;], &quot;note&quot;: &quot;Stash, tags and .gitignore&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="ps"><h4>Git is the same everywhere <span class="badge b-ps">PowerShell</span></h4><div><p>Git is a separate program, so the commands are identical in PowerShell and CMD. Only the surrounding shell syntax changes (<code>&amp;&amp;</code> chaining, quoting, how you write a file).</p></div><pre class="code">New-Item -ItemType Directory lab-g8 | Out-Null
+Set-Location lab-g8
+git init
+Set-Content a.txt &quot;hello from PowerShell&quot;
+git add a.txt
+git commit -m &quot;first commit from PowerShell&quot;
+git log --oneline
+git status</pre><button class="try" data-p="{&quot;shell&quot;: &quot;ps&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;New-Item -ItemType Directory lab-g8 | Out-Null&quot;, &quot;Set-Location lab-g8&quot;, &quot;git init&quot;, &quot;Set-Content a.txt \&quot;hello from PowerShell\&quot;&quot;, &quot;git add a.txt&quot;, &quot;git commit -m \&quot;first commit from PowerShell\&quot;&quot;, &quot;git log --oneline&quot;, &quot;git status&quot;], &quot;note&quot;: &quot;Git is the same everywhere&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="cmd"><h4>Git in CMD <span class="badge b-cmd">CMD</span></h4><div><p>Same commands again in CMD. Windows line endings are not converted in this playground.</p></div><pre class="code">mkdir lab-g9
+cd lab-g9
+git init
+echo hello&gt; a.txt
+git add .
+git commit -m &quot;first commit from CMD&quot;
+git log --oneline</pre><button class="try" data-p="{&quot;shell&quot;: &quot;cmd&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-g9&quot;, &quot;cd lab-g9&quot;, &quot;git init&quot;, &quot;echo hello&gt; a.txt&quot;, &quot;git add .&quot;, &quot;git commit -m \&quot;first commit from CMD\&quot;&quot;, &quot;git log --oneline&quot;], &quot;note&quot;: &quot;Git in CMD&quot;}">&#9654; Try it in the playground</button></div></section><section id="gittool"><h2>13. Git tool</h2><p>The <b>Git</b> tab is a terminal dedicated to version control. Type subcommands with or without <code>git</code>: <code>init status add commit log branch checkout switch merge diff show reset restore stash tag config remote clone rebase revert</code>. Anything else (<code>ls cd cat echo mkdir nano</code>) runs as a normal shell command, so you can edit files and commit in one place. Use the full <code>git rm</code> / <code>git mv</code> (plain <code>rm</code>/<code>mv</code> are ordinary file commands). <b>push/pull/fetch</b> need a network and say so. The side panel (below the terminal on phones) shows branches, <code>status -s</code> and the <code>log --graph</code>, refreshed after every command.</p><div class="lesson" data-sh="git"><h4>Tour: init, add, commit, log <span class="badge b-git">Git tool</span></h4><div><p>In the Git tab you can type <code>status</code> or <code>git status</code>: both work. Regular shell commands (<code>ls</code>, <code>cd</code>, <code>echo</code>, <code>cat</code>) work too. Watch the panel: branch, short status and commit graph update after each command. The prompt shows the current branch.</p></div><pre class="code">mkdir lab-gt1
+cd lab-gt1
+init
+echo hello &gt; a.txt
+status
+add a.txt
+status
+commit -m &quot;first commit&quot;
+log --oneline
+echo more &gt;&gt; a.txt
+diff
+git add .
+git commit -m &quot;second commit&quot;
+log --oneline</pre><button class="try" data-p="{&quot;shell&quot;: &quot;git&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-gt1&quot;, &quot;cd lab-gt1&quot;, &quot;init&quot;, &quot;echo hello &gt; a.txt&quot;, &quot;status&quot;, &quot;add a.txt&quot;, &quot;status&quot;, &quot;commit -m \&quot;first commit\&quot;&quot;, &quot;log --oneline&quot;, &quot;echo more &gt;&gt; a.txt&quot;, &quot;diff&quot;, &quot;git add .&quot;, &quot;git commit -m \&quot;second commit\&quot;&quot;, &quot;log --oneline&quot;], &quot;note&quot;: &quot;Tour: init, add, commit, log&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="git"><h4>Branches and merging <span class="badge b-git">Git tool</span></h4><div><p>Branches are cheap pointers. <code>checkout -b</code> creates and switches. A merge that can simply move the pointer is a <b>fast-forward</b>; when both sides changed, Git makes a <b>merge commit</b> (look at the graph panel).</p></div><pre class="code">mkdir lab-gt2
+cd lab-gt2
+init
+echo base &gt; f.txt
+add .
+commit -m &quot;base&quot;
+checkout -b feature
+echo feature &gt; g.txt
+add .
+commit -m &quot;add g&quot;
+checkout main
+echo main-side &gt; h.txt
+add .
+commit -m &quot;add h&quot;
+merge feature -m &quot;merge feature&quot;
+log --oneline --graph
+branch</pre><button class="try" data-p="{&quot;shell&quot;: &quot;git&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-gt2&quot;, &quot;cd lab-gt2&quot;, &quot;init&quot;, &quot;echo base &gt; f.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;base\&quot;&quot;, &quot;checkout -b feature&quot;, &quot;echo feature &gt; g.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;add g\&quot;&quot;, &quot;checkout main&quot;, &quot;echo main-side &gt; h.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;add h\&quot;&quot;, &quot;merge feature -m \&quot;merge feature\&quot;&quot;, &quot;log --oneline --graph&quot;, &quot;branch&quot;], &quot;note&quot;: &quot;Branches and merging&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="git"><h4>Undoing things <span class="badge b-git">Git tool</span></h4><div><p>Three different undo tools: <code>restore</code> discards working-tree changes, <code>reset</code> moves a branch back (or unstages), <code>revert</code> makes a new commit that cancels an old one (safe for shared history).</p></div><pre class="code">mkdir lab-gt3
+cd lab-gt3
+init
+echo v1 &gt; f.txt
+add .
+commit -m &quot;v1&quot;
+echo oops &gt; f.txt
+cat f.txt
+restore f.txt
+cat f.txt
+echo v2 &gt; f.txt
+add .
+commit -m &quot;v2&quot;
+revert HEAD --no-edit
+cat f.txt
+log --oneline</pre><button class="try" data-p="{&quot;shell&quot;: &quot;git&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-gt3&quot;, &quot;cd lab-gt3&quot;, &quot;init&quot;, &quot;echo v1 &gt; f.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;v1\&quot;&quot;, &quot;echo oops &gt; f.txt&quot;, &quot;cat f.txt&quot;, &quot;restore f.txt&quot;, &quot;cat f.txt&quot;, &quot;echo v2 &gt; f.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;v2\&quot;&quot;, &quot;revert HEAD --no-edit&quot;, &quot;cat f.txt&quot;, &quot;log --oneline&quot;], &quot;note&quot;: &quot;Undoing things&quot;}">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="git"><h4>Merge conflicts <span class="badge b-git">Git tool</span></h4><div><p>When both branches change the same line, Git cannot decide and marks the file with conflict markers. Edit the file to the final text, <code>add</code> it, and commit.</p></div><pre class="code">mkdir lab-gt4
+cd lab-gt4
+init
+echo base &gt; f.txt
+add .
+commit -m &quot;base&quot;
+checkout -b feat
+echo from-feat &gt; f.txt
+add .
+commit -m &quot;feat change&quot;
+checkout main
+echo from-main &gt; f.txt
+add .
+commit -m &quot;main change&quot;
+merge feat
+status
+cat f.txt
+echo resolved &gt; f.txt
+add f.txt
+commit -m &quot;resolve conflict&quot;
+log --oneline --graph</pre><button class="try" data-p="{&quot;shell&quot;: &quot;git&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-gt4&quot;, &quot;cd lab-gt4&quot;, &quot;init&quot;, &quot;echo base &gt; f.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;base\&quot;&quot;, &quot;checkout -b feat&quot;, &quot;echo from-feat &gt; f.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;feat change\&quot;&quot;, &quot;checkout main&quot;, &quot;echo from-main &gt; f.txt&quot;, &quot;add .&quot;, &quot;commit -m \&quot;main change\&quot;&quot;, &quot;merge feat&quot;, &quot;status&quot;, &quot;cat f.txt&quot;, &quot;echo resolved &gt; f.txt&quot;, &quot;add f.txt&quot;, &quot;commit -m \&quot;resolve conflict\&quot;&quot;, &quot;log --oneline --graph&quot;], &quot;note&quot;: &quot;Merge conflicts&quot;}" data-err="1">&#9654; Try it in the playground</button></div><div class="lesson" data-sh="git"><h4>Stash, tags and .gitignore <span class="badge b-git">Git tool</span></h4><div><p><code>stash</code> shelves unfinished work; <code>tag</code> names a commit; <code>.gitignore</code> keeps files out of <code>status</code>.</p></div><pre class="code">mkdir lab-gt5
+cd lab-gt5
+init
+echo code &gt; app.txt
+echo secret &gt; secret.log
+echo &quot;*.log&quot; &gt; .gitignore
+status -s
+add .
+commit -m &quot;start&quot;
+tag v1.0
+echo wip &gt;&gt; app.txt
+stash
+cat app.txt
+stash pop
+cat app.txt
+tag
+log --oneline</pre><button class="try" data-p="{&quot;shell&quot;: &quot;git&quot;, &quot;files&quot;: {}, &quot;exec&quot;: [], &quot;cmds&quot;: [&quot;mkdir lab-gt5&quot;, &quot;cd lab-gt5&quot;, &quot;init&quot;, &quot;echo code &gt; app.txt&quot;, &quot;echo secret &gt; secret.log&quot;, &quot;echo \&quot;*.log\&quot; &gt; .gitignore&quot;, &quot;status -s&quot;, &quot;add .&quot;, &quot;commit -m \&quot;start\&quot;&quot;, &quot;tag v1.0&quot;, &quot;echo wip &gt;&gt; app.txt&quot;, &quot;stash&quot;, &quot;cat app.txt&quot;, &quot;stash pop&quot;, &quot;cat app.txt&quot;, &quot;tag&quot;, &quot;log --oneline&quot;], &quot;note&quot;: &quot;Stash, tags and .gitignore&quot;}">&#9654; Try it in the playground</button></div></section><section id="cheat"><h2>14. Cross-shell cheat sheet</h2>
+<div class="tablewrap"><table class="cheat">
+<tr><th>Task</th><th>Bash / Zsh</th><th>CMD</th><th>PowerShell</th></tr>
+<tr><td>Where am I?</td><td><code>pwd</code></td><td><code>cd</code></td><td><code>Get-Location</code> (<code>pwd</code>)</td></tr>
+<tr><td>List files</td><td><code>ls -la</code></td><td><code>dir</code></td><td><code>Get-ChildItem</code> (<code>ls</code>)</td></tr>
+<tr><td>Change folder</td><td><code>cd dir</code></td><td><code>cd dir</code> / <code>cd /d D:\x</code></td><td><code>Set-Location dir</code> (<code>cd</code>)</td></tr>
+<tr><td>Make folder</td><td><code>mkdir -p a/b</code></td><td><code>mkdir a\b</code></td><td><code>New-Item -ItemType Directory a\b</code></td></tr>
+<tr><td>Empty file</td><td><code>touch f</code></td><td><code>type nul &gt; f</code></td><td><code>New-Item f</code></td></tr>
+<tr><td>Write text</td><td><code>echo hi &gt; f</code></td><td><code>echo hi&gt; f</code></td><td><code>Set-Content f "hi"</code></td></tr>
+<tr><td>Append text</td><td><code>echo hi &gt;&gt; f</code></td><td><code>echo hi&gt;&gt; f</code></td><td><code>Add-Content f "hi"</code></td></tr>
+<tr><td>Show file</td><td><code>cat f</code></td><td><code>type f</code></td><td><code>Get-Content f</code> (<code>cat</code>)</td></tr>
+<tr><td>Copy</td><td><code>cp a b</code></td><td><code>copy a b</code></td><td><code>Copy-Item a b</code></td></tr>
+<tr><td>Move / rename</td><td><code>mv a b</code></td><td><code>move a b</code> / <code>ren a b</code></td><td><code>Move-Item a b</code> / <code>Rename-Item a b</code></td></tr>
+<tr><td>Delete file</td><td><code>rm f</code></td><td><code>del f</code></td><td><code>Remove-Item f</code></td></tr>
+<tr><td>Delete folder</td><td><code>rm -r d</code></td><td><code>rmdir /s /q d</code></td><td><code>Remove-Item d -Recurse</code></td></tr>
+<tr><td>Search text</td><td><code>grep word f</code></td><td><code>findstr word f</code></td><td><code>Select-String word f</code></td></tr>
+<tr><td>Count lines</td><td><code>wc -l f</code></td><td><code>find /c /v "" f</code></td><td><code>(Get-Content f).Count</code></td></tr>
+<tr><td>First / last lines</td><td><code>head -n 3 f</code> / <code>tail -n 3 f</code></td><td><code>more f</code></td><td><code>Get-Content f -Head 3</code> / <code>-Tail 3</code></td></tr>
+<tr><td>Sort</td><td><code>sort f</code></td><td><code>sort f</code></td><td><code>Sort-Object</code> (<code>sort</code>)</td></tr>
+<tr><td>Set variable</td><td><code>x=5</code></td><td><code>set x=5</code></td><td><code>$x = 5</code></td></tr>
+<tr><td>Use variable</td><td><code>$x</code></td><td><code>%x%</code></td><td><code>$x</code></td></tr>
+<tr><td>Environment variable</td><td><code>export X=1</code>, <code>$X</code></td><td><code>set X=1</code>, <code>%X%</code></td><td><code>$env:X = 1</code></td></tr>
+<tr><td>Arithmetic</td><td><code>$((2+3))</code></td><td><code>set /a r=2+3</code></td><td><code>2+3</code></td></tr>
+<tr><td>Command output into a variable</td><td><code>x=$(date)</code></td><td><code>for /f %i in ('date /t') do set x=%i</code></td><td><code>$x = Get-Date</code></td></tr>
+<tr><td>Comment</td><td><code># text</code></td><td><code>rem text</code> or <code>:: text</code></td><td><code># text</code></td></tr>
+<tr><td>If</td><td><code>if [ -f f ]; then ...; fi</code></td><td><code>if exist f (...)</code></td><td><code>if (Test-Path f) { ... }</code></td></tr>
+<tr><td>Loop</td><td><code>for i in 1 2 3; do ...; done</code></td><td><code>for %i in (1 2 3) do ...</code></td><td><code>foreach ($i in 1..3) { ... }</code></td></tr>
+<tr><td>Function</td><td><code>f() { ...; }</code></td><td><code>call :f</code> + label</td><td><code>function f { ... }</code></td></tr>
+<tr><td>Script file</td><td><code>.sh</code> + <code>chmod +x</code></td><td><code>.bat</code></td><td><code>.ps1</code> + execution policy</td></tr>
+<tr><td>Run script here</td><td><code>./run.sh</code></td><td><code>run.bat</code></td><td><code>.\run.ps1</code></td></tr>
+<tr><td>Last exit code</td><td><code>$?</code></td><td><code>%ERRORLEVEL%</code></td><td><code>$?</code> / <code>$LASTEXITCODE</code></td></tr>
+<tr><td>Pipe</td><td><code>a | b</code> (text)</td><td><code>a | b</code> (text)</td><td><code>a | b</code> (objects)</td></tr>
+<tr><td>Redirect errors</td><td><code>2&gt; err.txt</code></td><td><code>2&gt; err.txt</code></td><td><code>2&gt; err.txt</code></td></tr>
+<tr><td>Discard output</td><td><code>&gt; /dev/null</code></td><td><code>&gt; nul</code></td><td><code>| Out-Null</code> / <code>&gt; $null</code></td></tr>
+<tr><td>Chain on success</td><td><code>a &amp;&amp; b</code></td><td><code>a &amp;&amp; b</code></td><td><code>a; if ($?) { b }</code></td></tr>
+<tr><td>Clear screen</td><td><code>clear</code> / Ctrl+L</td><td><code>cls</code></td><td><code>Clear-Host</code> (<code>cls</code>)</td></tr>
+<tr><td>Help</td><td><code>man ls</code></td><td><code>help dir</code></td><td><code>Get-Help Get-ChildItem</code></td></tr>
+<tr><td>Who / which machine</td><td><code>whoami</code>, <code>hostname</code></td><td><code>whoami</code>, <code>hostname</code></td><td><code>whoami</code>, <code>$env:COMPUTERNAME</code></td></tr>
+<tr><td>Today's date</td><td><code>date</code></td><td><code>date /t</code></td><td><code>Get-Date</code></td></tr>
+<tr><td>Edit a file</td><td><code>nano f</code></td><td><code>notepad f</code></td><td><code>notepad f</code></td></tr>
+</table></div>
+</section><section id="exercises"><h2>15. Practice exercises</h2>
+<p>Try each on your own first, in the shell of your choice. Open the answer to compare. After solving one in Bash, try the same task in the other shells using the cheat sheet.</p>
+<details><summary>1. Make a folder <code>garden</code> with files <code>rose.txt</code> and <code>tulip.txt</code>, each containing its own name.</summary>
+<pre class="code">Bash:  mkdir garden &amp;&amp; cd garden &amp;&amp; echo rose &gt; rose.txt &amp;&amp; echo tulip &gt; tulip.txt
+CMD:   mkdir garden &amp; cd garden &amp; echo rose&gt; rose.txt &amp; echo tulip&gt; tulip.txt
+PS:    mkdir garden; cd garden; "rose" | Set-Content rose.txt; "tulip" | Set-Content tulip.txt</pre></details>
+<details><summary>2. Count how many <code>.txt</code> files are in a folder.</summary>
+<pre class="code">Bash:  ls *.txt | wc -l
+CMD:   dir /b *.txt | find /c /v ""
+PS:    (Get-ChildItem *.txt).Count</pre></details>
+<details><summary>3. Show only the lines of <code>p.csv</code> that contain "Pune", sorted.</summary>
+<pre class="code">Bash:  grep Pune p.csv | sort
+CMD:   findstr Pune p.csv | sort
+PS:    Select-String Pune p.csv | Sort-Object Line</pre></details>
+<details><summary>4. Write a script that takes a name and greets it, and exits with code 1 if no name is given.</summary>
+<pre class="code">greet.sh:   [ -z "$1" ] &amp;&amp; { echo usage; exit 1; }; echo "Hello $1"
+greet.bat:  if "%1"=="" (echo usage &amp; exit /b 1) else echo Hello %1
+greet.ps1:  param([string]$Name); if (-not $Name) { Write-Host usage; exit 1 }; "Hello $Name"</pre></details>
+<details><summary>5. Rename every <code>.txt</code> in a folder to <code>.md</code>.</summary>
+<pre class="code">Bash:  for f in *.txt; do mv "$f" "${f%.txt}.md"; done
+CMD:   ren *.txt *.md
+PS:    Get-ChildItem *.txt | Rename-Item -NewName { $_.BaseName + ".md" }</pre></details>
+<details><summary>6. Sum the numbers 1 to 100.</summary>
+<pre class="code">Bash:  seq 1 100 | awk '{s+=$1} END {print s}'
+CMD:   set /a s=0 &amp; for /l %i in (1,1,100) do @set /a s+=%i &gt;nul &amp; echo %s%   (works best in a .bat with delayed expansion)
+PS:    (1..100 | Measure-Object -Sum).Sum</pre></details>
+<details><summary>7. Make a Git repository with two commits on <code>main</code> and a <code>feature</code> branch merged back.</summary>
+<pre class="code">git init -b main
+echo a &gt; a.txt; git add .; git commit -m one
+git switch -c feature
+echo b &gt; b.txt; git add .; git commit -m two
+git switch main; git merge feature; git log --oneline --graph</pre></details>
+<details><summary>8. What does <code>echo "$HOME"</code> print compared to <code>echo '$HOME'</code>? And in PowerShell <code>"$HOME"</code> vs <code>'$HOME'</code>?</summary>
+<p>Double quotes expand the variable (the path), single quotes print the literal text <code>$HOME</code>. In CMD there is no such difference: <code>echo %USERPROFILE%</code> always expands.</p></details>
+<details><summary>9. Explain why <code>./run.sh</code> says "Permission denied" while <code>bash run.sh</code> works.</summary>
+<p>The first asks the OS to execute the file, which needs the executable bit (<code>chmod +x run.sh</code>). The second runs the <code>bash</code> program and merely <i>reads</i> the file.</p></details>
+<details><summary>10. Why does a loop in a <code>.bat</code> print the same value every time unless you use <code>!var!</code>?</summary>
+<p>CMD expands <code>%var%</code> once, when it reads the whole parenthesised block. Delayed expansion (<code>setlocal enabledelayedexpansion</code>, then <code>!var!</code>) expands at run time.</p></details>
+</section><section id="limits"><h2>16. What is real, what is simulated</h2>
+<p>This is a <b>teaching model</b>, not a virtual machine. The aim is that what you type, and what you see, matches the real thing closely enough to learn from. Be aware of these boundaries:</p>
+<ul>
+<li><b>No network.</b> <code>curl</code>, <code>ping</code>, <code>wget</code>, <code>apt</code>, <code>brew install</code>, <code>git push/pull/fetch</code>, <code>Invoke-WebRequest</code> explain that there is no network.</li>
+<li><b>No real programs.</b> Only built-in commands are implemented. You cannot run Python, Node, compiled programs or <code>.exe</code> files. Several commands are subsets (flags that are not modelled are rejected or ignored).</li>
+<li><b>No real processes.</b> <code>ps</code>, <code>top</code>, <code>Get-Process</code>, <code>tasklist</code> show fixed sample data; <code>kill</code> cannot stop anything; there is no job control (<code>&amp;</code>, <code>bg</code>, <code>fg</code>) or <code>sudo</code> privileges.</li>
+<li><b>Permissions</b> are limited to the executable bit (<code>chmod +x</code>) and the PowerShell execution policy. File ownership and ACLs are not modelled.</li>
+<li><b>Editors.</b> <code>nano</code>, <code>vi</code>, <code>vim</code>, <code>code</code>, <code>notepad</code> open the Code-mode editor instead of a full-screen terminal editor.</li>
+<li><b>PowerShell</b> is a large language; this implementation covers the everyday core (about 70 cmdlets, objects, hashtables, functions, try/catch, scripts, JSON/CSV, <code>[math]</code> and common .NET calls). Classes, modules, remoting, jobs and most .NET types are not available.</li>
+<li><b>Bash/Zsh</b>: arrays, associative arrays, functions, here-documents, <code>[[ ]]</code>, arithmetic, globbing and brace expansion are implemented. Zsh-specific features beyond those listed (plugins, themes, advanced globbing qualifiers) are not.</li>
+<li><b>sh / ksh / csh</b> are modelled on the same engine (sh = strict POSIX like dash, ksh = Korn extras) or, for csh, a separate interpreter covering <code>set setenv @ if foreach while switch repeat alias history source</code>, backticks, globbing and redirections. History editing (<code>!!</code>, <code>!n</code>) is basic; job control, <code>:modifiers</code> and tcsh command-line editing are not implemented.</li>
+<li><b>Git tool.</b> Same Git subset as in the shells (no network, no hooks, no submodules).</li>
+<li><b>Storage.</b> Everything lives in this tab's sessionStorage (a few MB). Very large files will not fit, and closing the tab erases the work. Shell <i>functions</i> and PowerShell variables are not saved across a page reload; files, folders, bash/CMD variables and history are.</li>
+<li><b>Dates and sizes</b> shown by <code>ls -l</code>, <code>dir</code> and <code>Get-ChildItem</code> reflect the moment files were created in your browser; disk-free numbers are fixed.</li>
+</ul>
+<h3>If something looks wrong</h3>
+<p>Try the same command in the real shell and compare. If the difference is a missing feature, it is probably listed above; if it is a bug, press <b>Reset</b> and reproduce it from a clean state.</p>
+</section>
+</main></div>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('button.try');if(!b)return;var p=b.getAttribute('data-p');try{sessionStorage.setItem('shp-pending',p);}catch(x){}location.href='index.html';});
+var links=[].slice.call(document.querySelectorAll('aside a'));var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function onS(){var y=window.scrollY+80,c=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)c=i;});links.forEach(function(a,i){a.classList.toggle('on',i===c);});}
+window.addEventListener('scroll',onS);onS();
+</script></body></html>
